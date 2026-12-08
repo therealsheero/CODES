@@ -1,0 +1,2829 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title data-i18n="page_title">Aadhaar Services</title>
+<link rel="icon" href="./assets/favicon.svg?v=2">
+<link rel="stylesheet" href="./css/style.css?v=15">
+<link rel="stylesheet"
+ href="https://unpkg.com/@fortawesome/fontawesome-free@6.5.2/css/all.min.css">
+<style>
+:root{--navy:#123568;--blue:#2457a7;--green:#087f67;--purple:#6941c6;--orange:#b45309;--ink:#172b4d;--muted:#52647a;--wrap:880px}
+*{box-sizing:border-box}
+body{color:var(--ink);scroll-behavior:smooth}
+main{padding-bottom:32px}
+
+/* Hero + language */
+.service-hero{width:min(var(--wrap),calc(100% - 32px));margin:16px auto 12px;text-align:center}
+.service-hero h2{margin:0;color:var(--navy);font-size:clamp(22px,2.6vw,28px);line-height:1.2}
+.service-hero p{max-width:620px;margin:6px auto 0;color:var(--muted);font-size:14px;line-height:1.5}
+.language-panel{display:flex;align-items:center;justify-content:center;gap:10px;width:min(400px,calc(100% - 32px));margin:0 auto 16px;padding:8px 12px;background:#fff;border:1px solid #dbe4ef;border-radius:12px;box-shadow:0 4px 14px #102f5f0f}
+.language-panel label{font-size:13px;font-weight:700;color:#183d70}
+.language-panel select{width:180px;max-width:60%;padding:8px 10px;border:1px solid #cbd6e3;border-radius:8px;background:#fff;color:var(--ink)}
+
+/* Flow sections (compact, centered) */
+.flow-section{width:min(var(--wrap),calc(100% - 32px));margin:0 auto 10px;padding:14px 16px 16px;background:#ffffffcc;border:1px solid #e2e9f2;border-radius:16px;scroll-margin-top:12px}
+.flow-heading{text-align:center;margin:0 0 12px;color:var(--navy);font-size:18px;line-height:1.3}
+/* =========================================
+   BOLD JOURNEY STEP INDICATORS
+   ========================================= */
+
+.step-pill {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+
+    width: fit-content;
+    margin: 0 auto 10px;
+
+    padding: 7px 18px;
+
+    background: #e7f0ff;
+    border: 1.5px solid #2457a7;
+    border-radius: 7px;
+
+    color: #174a91;
+
+    font-size: 12px;
+    font-weight: 900;
+    letter-spacing: 0.09em;
+    text-transform: uppercase;
+
+    opacity: 1;
+}
+
+/* Strong visible lines beside the step text */
+
+.step-pill::before,
+.step-pill::after {
+    content: "";
+
+    display: block;
+
+    width: 42px;
+    height: 3px;
+
+    background: #2457a7;
+    border-radius: 3px;
+
+    opacity: 1;
+}
+
+/* =========================================
+   BOLD ARROW BETWEEN JOURNEY SECTIONS
+   ========================================= */
+
+.flow-arrow {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    height: 42px;
+
+    margin: 5px auto 8px;
+
+    color: #174a91;
+
+    font-size: 32px;
+    font-weight: 900;
+    line-height: 1;
+
+    opacity: 1;
+    text-shadow: none;
+}
+/* Option cards */
+.choice-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.choice-grid.update-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+.choice-card{display:flex;flex-direction:column;align-items:center;justify-content:flex-start;gap:6px;width:100%;min-width:0;min-height:112px;justify-self:stretch;align-self:stretch;margin:0;padding:14px 10px;border:1px solid #dce5ef;border-top:4px solid var(--choice-color,var(--blue));border-radius:12px;background:#fff;box-shadow:0 3px 10px #14305310;color:var(--ink);text-align:center;cursor:pointer;font-family:inherit;transition:transform .15s,box-shadow .15s,border-color .15s,background .15s}
+.choice-card:hover,.choice-card:focus-visible{transform:translateY(-2px);box-shadow:0 8px 18px #1430531c;outline:3px solid #3974c633}
+.choice-card[aria-pressed="true"]{border-color:var(--choice-color,var(--blue));background:var(--choice-tint,#f2f6ff);box-shadow:0 0 0 2px var(--choice-color,var(--blue)) inset}
+.choice-card .choice-icon{display:grid;place-items:center;width:36px;height:36px;border-radius:10px;background:var(--choice-tint,#eaf2ff);color:var(--choice-color,var(--blue));font-size:19px;font-weight:800;line-height:1}
+.choice-card strong{font-size:14px;line-height:1.25}
+.choice-card small{font-size:11.5px;line-height:1.4;color:var(--muted)}
+
+.hidden{display:none!important}
+
+/* Results */
+.results-section{width:min(var(--wrap),calc(100% - 32px));margin:0 auto 10px;padding:14px 16px 16px;background:#ffffffcc;border:1px solid #e2e9f2;border-radius:16px;scroll-margin-top:12px}
+.results-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.results-grid.one-card{grid-template-columns:minmax(0,min(520px,100%));justify-content:center}
+.service-card{--accent:var(--blue);display:flex;flex-direction:column;min-width:0;padding:18px;border:1px solid #dce5ef;border-top:4px solid var(--accent);border-radius:12px;background:#fff;box-shadow:0 3px 10px #14305310}
+.service-card.ro-card{--accent:var(--blue)}.service-card.app-card{--accent:var(--green)}.service-card.appointment-card{--accent:var(--purple)}.service-card.walkin-card{--accent:var(--orange)}
+.service-card h3{margin:0 0 7px;color:#122f57;font-size:17px;line-height:1.3}
+.service-card p{margin:0 0 12px;color:var(--muted);font-size:13.5px;line-height:1.55}
+.service-kicker{margin:0 0 4px!important;color:var(--accent)!important;font-size:14px!important;font-weight:800;letter-spacing:.07em;text-transform:uppercase}
+.card-note{margin:0 0 14px;padding:10px 12px;border-radius:10px;background:#f5f8fc;color:#354b66;font-size:12px;line-height:1.55}
+.ro-warning{background:#fff0f1;border-left:4px solid #d94a58}
+.ro-warning strong{color:#a30e25}
+.service-button{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;min-height:42px;margin-top:auto;padding:10px 14px;border:1px solid var(--accent);border-radius:9px;background:var(--accent);color:#fff;font-size:13px;font-weight:700;text-align:center;text-decoration:none;cursor:pointer;font-family:inherit}
+.service-button:hover{filter:brightness(.94);color:#fff}
+.app-card .service-button.secondary{background:#fff;color:var(--green)}
+.app-links{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:auto}
+.app-links .service-button{margin:0;background:#fff;color:var(--green)}
+.state-container{display:flex;flex-direction:column;gap:8px;margin-top:auto}
+.state-container label{font-size:13px;font-weight:700;color:#183d70}
+.state-container select{width:100%;padding:10px 12px;border:1px solid #cbd6e3;border-radius:9px;background:#fff;color:var(--ink)}
+.coming-soon{display:flex;align-items:center;justify-content:center;gap:10px;min-height:56px;margin-top:auto;padding:12px;border-radius:10px;background:#fff0df;color:#a9470b;font-size:16px;font-weight:700}
+.app-feature-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:2px 0 12px}
+.app-feature{padding:10px 6px;border-radius:10px;text-align:center;font-size:12px;font-weight:700}
+.app-feature:nth-child(1){background:#e8f7f2;color:#08715d}.app-feature:nth-child(2){background:#eaf3ff;color:#1558b0}.app-feature:nth-child(3){background:#f2edff;color:#5422a5}
+/* Card icons */
+.card-icon{display:grid;place-items:center;width:40px;height:40px;margin:0 0 10px;border-radius:11px;background:#eef3fb;background:color-mix(in srgb,var(--accent) 12%,#fff);color:var(--accent)}
+.card-icon svg{width:22px;height:22px}
+.app-feature{display:flex;align-items:center;justify-content:center;gap:6px}
+.feature-icon{font-size:15px;line-height:1}
+
+/* Aadhaar app card: full-width, prominent row */
+.results-grid .app-card{grid-column:1 / -1;padding:26px;border-top-width:6px;background:linear-gradient(135deg,#eefaf6,#fff 65%);box-shadow:0 8px 24px #08705b1f}
+.app-card .app-body{display:grid;grid-template-columns:1.15fr 1fr;gap:28px;align-items:center}
+.app-card .app-main .card-icon{width:48px;height:48px}
+.app-card .app-main .card-icon svg{width:26px;height:26px}
+.app-card h3{font-size:23px}
+.app-card .app-side{display:flex;flex-direction:column;gap:14px}
+.app-card .app-side .card-note{margin:0}
+.app-card .app-links .service-button{min-height:50px;font-size:14px;background:var(--green);color:#fff}
+
+.back-button{display:block;margin:14px auto 0;padding:8px 14px;border:1px solid #cbd6e3;border-radius:8px;background:#fff;color:#34516f;font-size:12px;font-weight:700;cursor:pointer;font-family:inherit}
+
+@media(max-width:760px){
+  .flow-section,.results-section{padding:12px}
+  .choice-grid,.choice-grid.update-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .results-grid,.results-grid.one-card{grid-template-columns:1fr}
+  .service-card{padding:16px}
+  .results-grid .app-card{padding:18px}
+  .app-card .app-body{grid-template-columns:1fr;gap:16px}
+  .service-hero{margin-top:12px}
+}
+@media(max-width:420px){
+  .language-panel{flex-direction:column;align-items:stretch}
+  .language-panel select{width:100%;max-width:none}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*:before,*:after{transition:none!important}}
+/* Keep card icon and kicker text on the same horizontal line */
+.service-card-kicker {
+    display: flex !important;
+    flex-direction: row !important;
+    align-items: center !important;
+    justify-content: flex-start !important;
+    gap: 12px;
+    margin-bottom: 12px;
+    width: 100%;
+}
+
+.service-card-kicker .card-icon {
+    flex: 0 0 40px;
+    width: 40px;
+    height: 40px;
+    margin: 0 !important;
+}
+
+.service-card-kicker .service-kicker {
+    margin: 0 !important;
+    padding: 0;
+    line-height: 1.3;
+    text-align: left;
+}
+
+/* Aadhaar App Card - Centered Vertical Layout */
+
+.results-grid .app-card {
+    grid-column: 1 / -1;
+    text-align: center;
+    padding: 28px 24px;
+}
+
+/* Stack all content vertically */
+.app-card .app-body {
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: center !important;
+    justify-content: center !important;
+    gap: 18px;
+    width: 100%;
+}
+
+/* Main content */
+.app-card .app-main {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    width: 100%;
+    text-align: center;
+}
+
+/* Digital service label */
+.app-card .service-kicker {
+    margin: 0 0 18px !important;
+    text-align: center;
+}
+
+/* Three service icons */
+.app-card .app-feature-grid {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 16px;
+    width: 100%;
+    margin: 0 0 18px;
+}
+
+.app-card .app-feature {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    width: 115px;
+    min-height: 100px;
+    padding: 14px 10px;
+    border-radius: 12px;
+    background: #ffffff;
+    font-size: 13px;
+    font-weight: 700;
+}
+
+/* Individual icons */
+.app-card .feature-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 42px;
+    height: 42px;
+    border-radius: 12px;
+    background: #e3f6f0;
+    color: #087f67;
+    font-size: 23px;
+}
+
+/* Description */
+.app-card .app-description {
+    max-width: 620px;
+    margin: 0 auto !important;
+    text-align: center;
+    font-size: 20px;
+    line-height: 1.6;
+}
+
+/* Download section */
+.app-card .app-side {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 14px;
+    width: 100%;
+    max-width: 360px;
+}
+
+/* Download message */
+.app-card .app-side .card-note {
+    width: 100%;
+    margin: 0;
+    text-align: center;
+    font-size: 13px;
+}
+
+/* Stack download buttons vertically */
+.app-card .app-links {
+    display: flex;
+    flex-direction: row !important;
+    justify-content: center;
+    align-items: center;
+    gap: 12px;
+    width: 100%;
+    margin-top: 0;
+}
+
+.app-card .app-links .service-button {
+    flex: 1;
+    width: auto;
+    min-width: 0;
+    min-height: 48px;
+    margin: 0;
+    justify-content: center;
+    text-align: center;
+    background: var(--green);
+    color: #fff;
+    border-radius: 9px;
+    font-size: 14px;
+}
+
+.app-card .app-links .service-button:hover {
+    filter: brightness(0.94);
+}
+
+/* Mobile responsiveness */
+@media (max-width: 480px) {
+    .results-grid .app-card {
+        padding: 22px 14px;
+    }
+
+    .app-card .app-feature-grid {
+        gap: 8px;
+    }
+
+    .app-card .app-feature {
+        width: 95px;
+        min-height: 90px;
+        font-size: 11px;
+    }
+
+    .app-card .app-side {
+        max-width: 100%;
+    }
+}
+.app-card .app-links .service-button {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+}
+
+.app-card .app-links .service-button i {
+    font-size: 19px;
+}
+/* Main service icons */
+.choice-card .service-icon {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 58px;
+    height: 48px;
+    background: transparent;
+    font-size: 27px;
+}
+
+/* Enrolment */
+.enrollment-icon {
+    color: #087f67;
+}
+
+/* Update */
+.update-icon {
+    color: #2457a7;
+}
+
+/* Grievance */
+.grievance-icon {
+    color: #6941c6;
+}
+
+/* Secondary icon badge */
+.service-icon .icon-badge {
+    position: absolute;
+    right: -5px;
+    bottom: -3px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 23px;
+    height: 23px;
+    border: 3px solid #fff;
+    border-radius: 50%;
+    background: #fff;
+    font-size: 13px;
+}
+
+.enrollment-icon .icon-badge {
+    color: #087f67;
+}
+
+.update-icon .icon-badge {
+    color: #2457a7;
+}
+
+.grievance-icon .icon-badge {
+    color: #6941c6;
+}
+
+/* Highlight Other Updates */
+.other-updates-card {
+    position: relative;
+    background: #f0f5ff;
+    border: 1.5px solid #9bbbea;
+    border-top: 4px solid #2457a7;
+    box-shadow: 0 4px 14px rgba(36, 87, 167, 0.10);
+}
+
+/* Multiple Services badge */
+.other-update-badge {
+    padding: 4px 10px;
+    border-radius: 20px;
+    background: #dce9ff;
+    color: #174a91;
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+}
+
+/* Icon */
+.other-update-icon {
+    color: #174a91 !important;
+    background: #dce9ff !important;
+}
+
+/* Supporting text */
+.other-updates-card small {
+    color: #344d70;
+    line-height: 1.6;
+}
+
+/* Additional hint */
+.other-update-hint {
+    margin-top: 5px;
+    color: #174a91;
+    font-size: 11px;
+    font-weight: 700;
+}
+/* Make Other Updates card slightly bigger */
+.other-updates-card {
+    min-height: 190px;
+    padding: 20px 14px;
+    gap: 9px;
+}
+
+/* Bigger Multiple Services badge */
+.other-update-badge {
+    font-size: 11px;
+    padding: 5px 12px;
+}
+
+/* Bigger icon */
+.other-update-icon {
+    width: 46px !important;
+    height: 46px !important;
+    font-size: 25px !important;
+}
+
+/* Bigger heading */
+.other-updates-card strong {
+    font-size: 16px;
+}
+
+/* More readable supporting text */
+.other-updates-card small {
+    font-size: 13px;
+    line-height: 1.6;
+}
+
+/* Bigger additional hint */
+.other-update-hint {
+    font-size: 12px;
+    margin-top: 7px;
+}
+/* Free of Cost Notice */
+.free-service-notice {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin: 14px 0 18px;
+    padding: 13px 15px;
+    background: #eaf8ef;
+    border: 1.5px solid #a8dfb8;
+    border-left: 5px solid #219653;
+    border-radius: 12px;
+    color: #176b38;
+}
+
+.free-service-icon {
+    width: 34px;
+    height: 34px;
+    min-width: 34px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #d1f0dc;
+    border-radius: 50%;
+}
+
+.free-service-icon svg {
+    width: 20px;
+    height: 20px;
+}
+
+.free-service-notice strong {
+    display: block;
+    font-size: 15px;
+    font-weight: 800;
+    line-height: 1.4;
+}
+
+.free-service-notice small {
+    display: block;
+    margin-top: 3px;
+    font-size: 12px;
+    color: #34734b;
+    line-height: 1.4;
+}
+
+/* =========================================
+   GRIEVANCE CONTACT CARDS
+   ========================================= */
+
+.grievance-contact-grid {
+    grid-column: 1 / -1;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+    width: 100%;
+}
+
+.grievance-contact-card {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    min-width: 0;
+    padding: 20px;
+    border: 1px solid #dce5ef;
+    border-top: 4px solid var(--contact-color);
+    border-radius: 12px;
+    background: #fff;
+    box-shadow: 0 3px 10px #14305310;
+    color: var(--ink);
+    text-decoration: none;
+    transition: transform 0.15s, box-shadow 0.15s;
+    cursor: pointer;
+}
+
+.grievance-contact-card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 18px #1430531c;
+}
+
+.grievance-contact-card:focus-visible {
+    outline: 3px solid #3974c655;
+    outline-offset: 3px;
+}
+
+.grievance-contact-card.phone {
+    --contact-color: #2457a7;
+}
+
+.grievance-contact-card.email {
+    --contact-color: #087f67;
+}
+
+.grievance-contact-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 44px;
+    height: 44px;
+    margin-bottom: 12px;
+    border-radius: 11px;
+    background: color-mix(in srgb, var(--contact-color) 12%, white);
+    color: var(--contact-color);
+    font-size: 21px;
+}
+
+.grievance-contact-card h3 {
+    margin: 0 0 8px;
+    color: #122f57;
+    font-size: 17px;
+    line-height: 1.3;
+}
+
+.grievance-contact-card p {
+    margin: 0 0 14px;
+    color: var(--muted);
+    font-size: 13.5px;
+    line-height: 1.6;
+}
+
+.grievance-contact-card .contact-number {
+    color: var(--contact-color);
+    font-size: 21px;
+    font-weight: 800;
+    margin-bottom: 8px;
+}
+
+.grievance-contact-card .contact-action {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    margin-top: auto;
+    padding-top: 12px;
+    border-top: 1px solid #e5ebf2;
+    width: 100%;
+    color: var(--contact-color);
+    font-size: 13px;
+    font-weight: 800;
+}
+
+.grievance-contact-card .contact-action i {
+    font-size: 12px;
+}
+
+/* Regional Office occupies the complete row */
+.results-grid.grievance-results > .service-card.ro-card {
+    grid-column: 1 / -1;
+}
+
+/* Mobile responsiveness */
+@media (max-width: 760px) {
+    .grievance-contact-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .grievance-contact-card {
+        padding: 17px;
+    }
+}
+/* UIDAI Official Website Card */
+.service-card.website-card {
+    --accent: #2457a7;
+}
+
+.results-grid .website-card {
+    grid-column: 1 / -1;
+    padding: 22px 26px;
+    background: linear-gradient(135deg, #eef4ff, #ffffff 75%);
+    border-top-width: 5px;
+    box-shadow: 0 5px 18px rgba(36, 87, 167, 0.10);
+}
+
+.website-card .website-content {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 24px;
+}
+
+.website-card .website-info {
+    flex: 1;
+}
+
+.website-card .website-info h3 {
+    margin-bottom: 7px;
+    font-size: 21px;
+}
+
+.website-card .website-info p {
+    margin-bottom: 0;
+}
+
+.website-card .website-button {
+    flex: 0 0 230px;
+    width: 230px;
+    min-height: 48px;
+    margin-top: 0;
+    background: #2457a7;
+    border-color: #2457a7;
+}
+
+@media (max-width: 760px) {
+    .results-grid .website-card {
+        padding: 20px 16px;
+    }
+
+    .website-card .website-content {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 16px;
+    }
+
+    .website-card .website-button {
+        flex: 1;
+        width: 100%;
+    }
+}
+/* =========================================
+   GRIEVANCE CONTACT CARDS - COMPACT HEADER
+   ========================================= */
+
+.grievance-contact-card {
+    padding: 14px 16px;
+}
+
+/* Keep icon and heading on the same row */
+.grievance-contact-card .grievance-contact-icon {
+    flex-shrink: 0;
+    width: 38px;
+    height: 38px;
+    margin: 0;
+}
+
+.grievance-contact-card h3 {
+    display: flex;
+    align-items: center;
+    min-height: 38px;
+    margin: 0;
+    font-size: 16px;
+    line-height: 1.3;
+}
+
+/* Put icon and heading together */
+.grievance-contact-card {
+    display: grid;
+    grid-template-columns: 38px minmax(0, 1fr);
+    column-gap: 12px;
+    align-items: center;
+}
+
+/* Number/email and remaining content occupy full width */
+.grievance-contact-card .contact-number,
+.grievance-contact-card p,
+.grievance-contact-card .contact-action {
+    grid-column: 1 / -1;
+}
+
+.grievance-contact-card .contact-number {
+    margin-top: 8px;
+    margin-bottom: 5px;
+}
+
+.grievance-contact-card p {
+    margin-bottom: 8px;
+}
+
+.grievance-contact-card .contact-action {
+    padding-top: 8px;
+}
+/* =========================================
+   MOBILE - COMPACT GRIEVANCE LAYOUT
+   ========================================= */
+
+@media (max-width: 760px) {
+
+    /* Reduce overall results section spacing */
+    .results-section {
+        padding: 9px;
+        margin-bottom: 6px;
+    }
+
+    .results-section .flow-heading {
+        margin-bottom: 7px;
+        font-size: 17px;
+    }
+
+    /* Reduce space between cards */
+    .grievance-contact-grid {
+        gap: 7px;
+    }
+
+    /* Compact contact cards */
+    .grievance-contact-card {
+        padding: 10px 12px;
+        column-gap: 10px;
+    }
+
+    .grievance-contact-card .grievance-contact-icon {
+        width: 34px;
+        height: 34px;
+        font-size: 17px;
+    }
+
+    .grievance-contact-card h3 {
+        min-height: 34px;
+        font-size: 15px;
+    }
+
+    .grievance-contact-card .contact-number {
+        font-size: 19px;
+        margin-top: 5px;
+        margin-bottom: 3px;
+    }
+
+    .grievance-contact-card p {
+        font-size: 12px;
+        line-height: 1.4;
+        margin-bottom: 5px;
+    }
+
+    .grievance-contact-card .contact-action {
+        padding-top: 6px;
+        font-size: 12px;
+    }
+
+    /* Compact Regional Office card */
+    .results-grid.grievance-results > .service-card.ro-card {
+        padding: 12px;
+    }
+
+    .ro-card .service-card-kicker {
+        margin-bottom: 6px;
+    }
+
+    .ro-card h3 {
+        font-size: 16px;
+        margin-bottom: 5px;
+    }
+
+    .ro-card > p {
+        font-size: 12px;
+        line-height: 1.4;
+        margin-bottom: 7px;
+    }
+
+    .ro-card .card-note {
+        padding: 7px 9px;
+        margin-bottom: 7px;
+        font-size: 11px;
+        line-height: 1.4;
+    }
+
+    .ro-card .free-service-notice {
+        margin: 6px 0 8px;
+        padding: 7px 9px;
+        gap: 8px;
+    }
+
+    .ro-card .free-service-icon {
+        width: 28px;
+        height: 28px;
+        min-width: 28px;
+    }
+
+    .ro-card .free-service-icon svg {
+        width: 16px;
+        height: 16px;
+    }
+
+    .ro-card .free-service-notice strong {
+        font-size: 13px;
+    }
+
+    .ro-card .free-service-notice small {
+        font-size: 11px;
+    }
+
+    .ro-card .state-container {
+        gap: 6px;
+    }
+
+    .ro-card .state-container label {
+        font-size: 12px;
+    }
+
+    .ro-card .state-container select {
+        padding: 8px 10px;
+    }
+
+    .ro-card .service-button {
+        min-height: 38px;
+        padding: 8px 12px;
+    }
+}
+/* =========================================
+   UPDATE CARD - IMPORTANT CLARIFICATION
+   ========================================= */
+
+.update-help-note {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+
+    width: 100%;
+
+    margin-top: 10px;
+    padding: 10px 11px;
+
+    background: #f0f5ff;
+    border: 1px solid #c9d9f2;
+    border-left: 4px solid #2457a7;
+    border-radius: 8px;
+
+    text-align: left;
+
+    gap: 5px;
+}
+
+.update-help-note > strong {
+    display: block;
+
+    color: #174a91;
+
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 0.05em;
+}
+
+.update-help-note > span {
+    display: block;
+
+    color: #344d70;
+
+    font-size: 11px;
+    font-weight: 500;
+    line-height: 1.5;
+
+    text-align: left;
+}
+/* Mobile clarification readability */
+
+@media (max-width:760px) {
+
+    .update-help-note {
+        padding: 9px;
+        margin-top: 8px;
+    }
+
+    .update-help-note > span {
+        font-size: 11px;
+        line-height: 1.5;
+    }
+
+}
+@media (max-width: 760px) {
+
+    .step-pill {
+        font-size: 11px;
+        padding: 7px 14px;
+        gap: 9px;
+    }
+
+    .step-pill::before,
+    .step-pill::after {
+        width: 28px;
+        height: 3px;
+    }
+
+    .flow-arrow {
+        font-size: 30px;
+        height: 38px;
+    }
+
+}
+/* =========================================
+   GRIEVANCE CARD - IMPORTANT CLARIFICATION
+   ========================================= */
+
+.grievance-help-note {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+
+    width: 100%;
+
+    margin-top: 10px;
+    padding: 10px 11px;
+
+    background: #f4efff;
+    border: 1px solid #d9cafa;
+    border-left: 4px solid #6941c6;
+    border-radius: 8px;
+
+    text-align: left;
+    gap: 5px;
+}
+
+.grievance-help-note > strong {
+    display: block;
+
+    color: #5733a5;
+
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 0.05em;
+}
+
+.grievance-help-note > span {
+    display: block;
+
+    color: #49376e;
+
+    font-size: 11px;
+    font-weight: 500;
+    line-height: 1.5;
+
+    text-align: left;
+}
+@media (max-width: 760px) {
+
+    .grievance-help-note {
+        padding: 9px;
+        margin-top: 8px;
+    }
+
+    .grievance-help-note > span {
+        font-size: 11px;
+        line-height: 1.5;
+    }
+
+}
+.enrollment-help-note {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    width: 100%;
+    margin-top: 10px;
+    padding: 10px 11px;
+    background: #e8f6f2;
+    border: 1px solid #b9e3d6;
+    border-left: 4px solid #087f67;
+    border-radius: 8px;
+    text-align: left;
+    gap: 5px;
+}
+
+.enrollment-help-note > strong {
+    display: block;
+    color: #08634f;
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: .05em;
+}
+
+.enrollment-help-note > span {
+    display: block;
+    color: #285c50;
+    font-size: 11px;
+    font-weight: 500;
+    line-height: 1.5;
+    text-align: left;
+}
+
+@media (max-width: 760px) {
+    .enrollment-help-note {
+        padding: 9px;
+        margin-top: 8px;
+    }
+
+    .enrollment-help-note > span {
+        font-size: 11px;
+        line-height: 1.5;
+    }
+}
+/* SRN information box - white background */
+#helpSrnContent .faq-box.grievance-box {
+    background: #ffffff !important;
+}
+/* State selector below language selector */
+.state-selection-panel {
+    width: min(600px, calc(100% - 32px));
+    margin: 0 auto 18px;
+    padding: 14px 20px;
+    background: #ffffff;
+    border: 1px solid #dbe4ef;
+    border-radius: 12px;
+    box-shadow: 0 4px 14px #102f5f0f;
+}
+
+.state-selection-panel .state-container {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    gap: 15px;
+}
+
+.state-selection-panel label {
+    flex: 0 0 auto;
+    white-space: nowrap;
+    font-size: 13px;
+    font-weight: 700;
+    color: #183d70;
+}
+
+.state-selection-panel select {
+    flex: 1;
+    min-width: 240px;
+    width: auto;
+    padding: 10px 12px;
+    border: 1px solid #cbd6e3;
+    border-radius: 9px;
+    background: #fff;
+    color: var(--ink);
+}
+
+/* Mobile responsiveness */
+@media (max-width: 600px) {
+    .state-selection-panel .state-container {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .state-selection-panel label {
+        white-space: normal;
+    }
+
+    .state-selection-panel select {
+        width: 100%;
+        min-width: 0;
+    }
+}
+
+.state-selection-panel .state-continue-button {
+    width: 100%;
+    margin-top: 3px;
+}
+/* Professional step indicators */
+
+/* Remove the old pill design */
+.step-pill {
+    display: flex;
+    align-items: center;
+    justify-content: flex-start;
+    gap: 10px;
+
+    width: 100%;
+    margin: 0 0 12px;
+    padding: 0;
+
+    background: transparent;
+    border: none;
+    border-radius: 0;
+
+    color: #2457a7;
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 1.2px;
+    text-transform: uppercase;
+}
+
+/* Remove decorative horizontal lines */
+.step-pill::after {
+    display: none;
+    content: none;
+}
+
+/* Numbered circular indicator */
+.step-pill::before {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 27px;
+    height: 27px;
+    min-width: 27px;
+
+    background: #2457a7;
+    border-radius: 50%;
+
+    color: #ffffff;
+    font-size: 12px;
+    font-weight: 700;
+
+    letter-spacing: 0;
+}
+
+/* Step numbers */
+#serviceTypeSection .step-pill::before {
+    content: "1";
+}
+
+#helpTopicsSection .step-pill::before {
+    content: "2";
+}
+
+/* Heading refinement */
+.flow-heading {
+    text-align: left;
+    margin: 0 0 14px;
+    color: #123568;
+    font-size: 20px;
+    font-weight: 700;
+    line-height: 1.4;
+}
+
+/* Compact Step 1 service cards */
+#serviceTypeSection .choice-grid {
+    gap: 9px;
+}
+
+#serviceTypeSection .choice-card {
+    min-height: 100px;
+    padding: 10px 9px;
+    gap: 5px;
+}
+
+#serviceTypeSection .choice-card .choice-icon {
+    width: 32px;
+    height: 32px;
+    font-size: 17px;
+}
+
+#serviceTypeSection .choice-card .service-icon {
+    height: 40px;
+    font-size: 24px;
+}
+
+#serviceTypeSection .choice-card strong {
+    font-size: 13px;
+}
+
+#serviceTypeSection .choice-card small {
+    font-size: 11px;
+    line-height: 1.35;
+}
+
+/* Compact clarification notes inside cards */
+#serviceTypeSection .choice-card .update-help-note,
+#serviceTypeSection .choice-card .grievance-help-note,
+#serviceTypeSection .choice-card .enrollment-help-note {
+    margin-top: 6px;
+    padding: 7px 9px;
+    gap: 4px;
+}
+/* Visitor Counter */
+.visitor-counter {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 9px;
+
+    width: fit-content;
+    max-width: calc(100% - 32px);
+
+    margin: 12px auto 10px;
+    padding: 9px 18px;
+
+    background: #eef4ff;
+    border: 1px solid #cbdcf5;
+    border-radius: 30px;
+
+    color: #174a91;
+    font-size: 13px;
+    font-weight: 700;
+
+    box-shadow: 0 3px 10px #14305310;
+}
+
+.visitor-counter i {
+    font-size: 15px;
+}
+
+#visitorCounterText {
+    text-align: center;
+    font-variant-numeric: tabular-nums;
+}
+
+
+/* Aadhaar ASK finder - floating mascot */
+.ask-finder-launcher{position:fixed;right:22px;bottom:22px;z-index:1000;display:flex;align-items:center;gap:10px;padding:8px 15px 8px 8px;border:1px solid #d7e3f2;border-radius:48px;background:#fff;box-shadow:0 8px 28px #12356826;color:#123568;font-family:inherit;font-size:13px;font-weight:700;cursor:pointer;transition:transform .2s,box-shadow .2s}
+.ask-finder-launcher:hover{transform:translateY(-3px);box-shadow:0 12px 30px #12356835}
+.ask-finder-launcher img{width:58px;height:68px;object-fit:contain;object-position:center bottom}
+.ask-finder-launcher span{max-width:145px;text-align:left;line-height:1.35}
+.ask-finder-launcher small{display:block;margin-top:3px;color:#64748b;font-size:10px;font-weight:600}
+.ask-finder-panel{position:fixed;right:22px;bottom:104px;z-index:1001;width:min(410px,calc(100vw - 28px));max-height:min(690px, calc(100vh - 130px));display:flex;flex-direction:column;overflow:hidden;border:1px solid #dce6f2;border-radius:20px;background:#fff;box-shadow:0 18px 55px #102f5f30}
+.ask-finder-panel[hidden]{display:none}
+.ask-finder-head{display:flex;align-items:center;gap:12px;padding:14px 16px;background:linear-gradient(120deg,#eef5ff,#f4fbf8);border-bottom:1px solid #e3ebf4}
+.ask-finder-head img{width:62px;height:76px;object-fit:contain;flex:0 0 auto}
+.ask-finder-heading{flex:1;min-width:0}
+.ask-finder-heading strong{display:block;color:#123568;font-size:16px}
+.ask-finder-heading p{margin:4px 0 0;color:#52647a;font-size:12px;line-height:1.4}
+.ask-finder-close{align-self:flex-start;border:0;border-radius:8px;background:#fff;color:#38516f;width:32px;height:32px;font-size:20px;cursor:pointer}
+.ask-finder-body{padding:16px;overflow:auto}
+.ask-finder-field{display:block;margin-bottom:13px}
+.ask-finder-field label{display:block;margin-bottom:6px;color:#183d70;font-size:12px;font-weight:800}
+.ask-finder-field select{width:100%;padding:11px 12px;border:1px solid #cbd6e3;border-radius:10px;background:#fff;color:#172b4d;font:inherit;font-size:13px}
+.ask-finder-field select:disabled{background:#f4f6f9;color:#8492a6}
+.ask-finder-results{display:grid;gap:10px;margin-top:14px}
+.ask-finder-result{padding:13px;border:1px solid #dfe8f2;border-left:4px solid #087f67;border-radius:11px;background:#fbfdff}
+.ask-finder-result h4{margin:0 0 6px;color:#123568;font-size:14px}
+.ask-finder-result p{margin:0;color:#52647a;font-size:12px;line-height:1.55;overflow-wrap:anywhere}
+.ask-finder-map{display:inline-flex;align-items:center;gap:7px;margin-top:10px;padding:8px 11px;border-radius:8px;background:#e9f5f1;color:#08715d;text-decoration:none;font-size:12px;font-weight:800}
+.ask-finder-map:hover{background:#d8eee7}
+.ask-finder-empty{padding:13px;border-radius:10px;background:#f4f7fb;color:#52647a;font-size:12px;line-height:1.5}
+.ask-finder-count{margin:0 0 8px;color:#64748b;font-size:11px;font-weight:700}
+@media(max-width:520px){
+ .ask-finder-launcher{right:12px;bottom:12px;padding:6px 12px 6px 6px}
+ .ask-finder-launcher img{width:48px;height:58px}
+ .ask-finder-panel{right:10px;bottom:84px;width:calc(100vw - 20px);max-height:calc(100vh - 105px)}
+ .ask-finder-head{padding:11px 13px}.ask-finder-body{padding:13px}
+}
+@media(prefers-reduced-motion:reduce){.ask-finder-launcher{transition:none}}
+
+/* =========================================
+   ENLARGED AADHAAR ASK FINDER
+   ========================================= */
+
+/* Floating mascot bubble */
+.ask-finder-launcher {
+    right: 25px;
+    bottom: 25px;
+    gap: 14px;
+    padding: 12px 22px 12px 12px;
+    border-radius: 60px;
+    font-size: 16px;
+    min-height: 100px;
+}
+
+/* Mascot image */
+.ask-finder-launcher img {
+    width: 82px;
+    height: 96px;
+    object-fit: contain;
+    object-position: center bottom;
+}
+
+/* Launcher text */
+.ask-finder-launcher span {
+    max-width: 190px;
+    font-size: 16px;
+    line-height: 1.45;
+}
+
+.ask-finder-launcher small {
+    font-size: 12px;
+    margin-top: 5px;
+}
+
+/* Expanded finder panel */
+.ask-finder-panel {
+    right: 25px;
+    bottom: 140px;
+    width: min(480px, calc(100vw - 36px));
+    max-height: min(750px, calc(100vh - 165px));
+    border-radius: 24px;
+}
+
+/* Panel header */
+.ask-finder-head {
+    padding: 20px 22px;
+    gap: 16px;
+}
+
+/* Header mascot */
+.ask-finder-head img {
+    width: 82px;
+    height: 100px;
+}
+
+/* Heading */
+.ask-finder-heading strong {
+    font-size: 19px;
+}
+
+.ask-finder-heading p {
+    font-size: 14px;
+    line-height: 1.5;
+}
+
+/* Close button */
+.ask-finder-close {
+    width: 38px;
+    height: 38px;
+    font-size: 24px;
+}
+
+/* Panel content */
+.ask-finder-body {
+    padding: 22px;
+}
+
+/* Form labels */
+.ask-finder-field {
+    margin-bottom: 17px;
+}
+
+.ask-finder-field label {
+    font-size: 14px;
+    margin-bottom: 8px;
+}
+
+/* Dropdowns */
+.ask-finder-field select {
+    padding: 14px 15px;
+    font-size: 15px;
+    border-radius: 11px;
+}
+
+/* ASK result cards */
+.ask-finder-result {
+    padding: 17px;
+    border-radius: 13px;
+}
+
+.ask-finder-result h4 {
+    font-size: 16px;
+    margin-bottom: 9px;
+}
+
+.ask-finder-result p {
+    font-size: 14px;
+    line-height: 1.65;
+}
+
+/* Google Maps button */
+.ask-finder-map {
+    padding: 11px 15px;
+    font-size: 14px;
+    border-radius: 9px;
+}
+
+/* Results information */
+.ask-finder-count,
+.ask-finder-empty {
+    font-size: 13px;
+    line-height: 1.6;
+}
+
+/* Mobile adjustments */
+@media (max-width: 520px) {
+
+    .ask-finder-launcher {
+        right: 12px;
+        bottom: 12px;
+        min-height: 82px;
+        padding: 7px 15px 7px 7px;
+        gap: 10px;
+    }
+
+    .ask-finder-launcher img {
+        width: 65px;
+        height: 76px;
+    }
+
+    .ask-finder-launcher span {
+        font-size: 14px;
+        max-width: 150px;
+    }
+
+    .ask-finder-launcher small {
+        font-size: 11px;
+    }
+
+    .ask-finder-panel {
+        right: 10px;
+        bottom: 105px;
+        width: calc(100vw - 20px);
+        max-height: calc(100vh - 125px);
+    }
+
+    .ask-finder-head img {
+        width: 65px;
+        height: 80px;
+    }
+
+    .ask-finder-heading strong {
+        font-size: 17px;
+    }
+
+    .ask-finder-heading p {
+        font-size: 13px;
+    }
+
+    .ask-finder-body {
+        padding: 16px;
+    }
+}
+
+</style>
+</head>
+<body>
+<header class="gov-header">
+  <div class="gov-left"><img src="./assets/india-emblem.png" alt="Government of India emblem"></div>
+  <div class="gov-center"><h1 data-i18n="header_title">Government of India</h1></div>
+  <div class="gov-right"><img src="./assets/Aadhaar_Small.png" alt="Aadhaar"></div>
+</header>
+
+<main>
+  <section class="service-hero">
+    <h2 data-i18n="hero_title">How can we help you today?</h2>
+    <p data-i18n="hero_description">Choose the service you need to continue.</p>
+  </section>
+  <div class="visitor-counter">
+    <i class="fa-solid fa-users" aria-hidden="true"></i>
+    <span id="visitorCounterText" data-i18n="visitor_counter_loading">
+        Loading visitor count...
+    </span>
+</div>
+
+  <div class="language-panel">
+    <label for="languageSelect" data-i18n="choose_language">Choose Language/ भाषा चुनें</label>
+    <select id="languageSelect">
+      <option value="en">English</option><option value="hi" selected>हिन्दी</option>
+      <option value="bn">বাংলা</option><option value="kn">ಕನ್ನಡ</option>
+      <option value="ta">தமிழ்</option><option value="te">తెలుగు</option>
+      <option value="gu">ગુજરાતી</option><option value="ml">മലയാളം</option>
+      <option value="or">ଓଡ଼ିଆ</option><option value="mr">मराठी</option>
+      <option value="as">অসমীয়া</option>
+    </select>
+  </div>
+  <!-- State Selection -->
+<section class="state-selection-panel">
+
+    <div class="state-container">
+
+        <label for="stateSelect" data-i18n="choose_state">
+            Choose Your State / Union Territory
+        </label>
+
+        <select id="stateSelect">
+
+            <option value="" data-i18n="select_state">
+                -- Select State or Union Territory --
+            </option>
+
+            <option value="AN" data-i18n="state_an">Andaman &amp; Nicobar</option>
+            <option value="AP" data-i18n="state_ap">Andhra Pradesh</option>
+            <option value="AR" data-i18n="state_ar">Arunachal Pradesh</option>
+            <option value="AS" data-i18n="state_as">Assam</option>
+            <option value="BIH" data-i18n="state_bih">Bihar</option>
+            <option value="CD" data-i18n="state_cd">Chandigarh</option>
+            <option value="CG" data-i18n="state_cg">Chhattisgarh</option>
+            <option value="DDDNH" data-i18n="state_dddnh">Dadra &amp; Nagar Haveli &amp; Daman and Diu</option>
+            <option value="DL" data-i18n="state_dl">Delhi</option>
+            <option value="GOA" data-i18n="state_goa">Goa</option>
+            <option value="GJ" data-i18n="state_gj">Gujarat</option>
+            <option value="HR" data-i18n="state_hr">Haryana</option>
+            <option value="HP" data-i18n="state_hp">Himachal Pradesh</option>
+            <option value="JHK" data-i18n="state_jhk">Jharkhand</option>
+            <option value="JK" data-i18n="state_jk">Jammu &amp; Kashmir</option>
+            <option value="KRN" data-i18n="state_krn">Karnataka</option>
+            <option value="KER" data-i18n="state_ker">Keralam</option>
+            <option value="LAD" data-i18n="state_lad">Ladakh</option>
+            <option value="LKS" data-i18n="state_lks">Lakshadweep</option>
+            <option value="MP" data-i18n="state_mp">Madhya Pradesh</option>
+            <option value="MH" data-i18n="state_mh">Maharashtra</option>
+            <option value="ME" data-i18n="state_me">Meghalaya</option>
+            <option value="MN" data-i18n="state_mn">Manipur</option>
+            <option value="MZ" data-i18n="state_mz">Mizoram</option>
+            <option value="NG" data-i18n="state_ng">Nagaland</option>
+            <option value="ODSH" data-i18n="state_odsh">Odisha</option>
+            <option value="PD" data-i18n="state_pd">Puducherry</option>
+            <option value="PB" data-i18n="state_pb">Punjab</option>
+            <option value="RJ" data-i18n="state_rj">Rajasthan</option>
+            <option value="SK" data-i18n="state_sk">Sikkim</option>
+            <option value="TN" data-i18n="state_tn">Tamil Nadu</option>
+            <option value="TELANGANA" data-i18n="state_telangana">Telangana</option>
+            <option value="TR" data-i18n="state_tr">Tripura</option>
+            <option value="UK" data-i18n="state_uk">Uttarakhand</option>
+            <option value="UP" data-i18n="state_up">Uttar Pradesh</option>
+            <option value="WB" data-i18n="state_wb">West Bengal</option>
+
+        </select>
+
+        
+
+    </div>
+
+</section>
+
+  <section class="flow-section" id="serviceTypeSection">
+    <div class="step-pill" data-i18n="step_1">Step 1</div>
+    <h2 class="flow-heading" data-i18n="flow_choose_service">What do you want to do?</h2>
+    <div class="choice-grid">
+      <button class="choice-card" style="--choice-color:#087f67;--choice-tint:#e3f6f0" data-service="enrollment" aria-pressed="false">
+    <span class="choice-icon service-icon enrollment-icon" aria-hidden="true">
+        <i class="fa-solid fa-user-plus"></i>
+        <i class="fa-solid fa-fingerprint icon-badge"></i>
+    </span>
+
+    <strong data-i18n="flow_enrollment">Get a new Aadhaar</strong>
+
+    <small data-i18n="flow_enrollment_desc">
+        For first-time Aadhaar enrolment.
+    </small>
+
+    <span class="enrollment-help-note">
+        <strong data-i18n="update_help_note_title">PLEASE NOTE</strong>
+        <span data-i18n="enrollment_help_note">
+    Enrolment is only done at Aadhaar Seva Kendra (ASK).
+</span>
+    </span>
+</button>
+<button class="choice-card"
+        data-service="need_help"
+        aria-pressed="false"
+        style="--choice-color:#b45309;--choice-tint:#fff3e5">
+
+    <span class="choice-icon service-icon"
+          style="color:#b45309">
+        <i class="fa-solid fa-circle-question"></i>
+    </span>
+
+    <strong data-i18n="flow_need_help">
+        Need Help?
+    </strong>
+
+    <small data-i18n="flow_need_help_desc">
+        Find guidance and information for specific
+        Aadhaar-related issues.
+    </small>
+
+</button>
+      <button class="choice-card" style="--choice-color:#2457a7;--choice-tint:#eaf2ff" data-service="update" aria-pressed="false">
+        <span class="choice-icon service-icon update-icon" aria-hidden="true">
+    <i class="fa-solid fa-id-card"></i>
+    <i class="fa-solid fa-pen icon-badge"></i>
+</span><strong data-i18n="flow_update">Update my Aadhaar details</strong>
+        <small data-i18n="flow_update_desc">Changes to your Aadhaar details, through online services / Aadhaar Seva Kendra (ASK).</small>
+        <span class="update-help-note">
+
+    <strong data-i18n="update_help_note_title">
+    PLEASE NOTE
+</strong>
+
+    <span data-i18n="update_help_note_description">
+        This option is for routine Aadhaar updates.
+        If you have attempted to update your Aadhaar but your request was rejected kindly select
+        "I Need Help with an Aadhaar Problem".
+    </span>
+
+</span>
+      </button>
+      <button class="choice-card"
+        style="--choice-color:#6941c6;--choice-tint:#f0eaff"
+        data-service="grievance"
+        aria-pressed="false">
+
+    <span class="choice-icon service-icon grievance-icon" aria-hidden="true">
+        <i class="fa-solid fa-headset"></i>
+        <i class="fa-solid fa-circle-exclamation icon-badge"></i>
+    </span>
+
+    <strong data-i18n="flow_grievance">
+        I need help with an Aadhaar problem
+    </strong>
+
+    <small data-i18n="flow_grievance_desc">
+        For unresolved Aadhaar grievances requiring Regional Office intervention.
+    </small>
+
+    <!-- Important clarification -->
+    <span class="grievance-help-note">
+
+        <strong data-i18n="update_help_note_title">PLEASE NOTE</strong>
+
+        <span data-i18n="grievance_help_note_description">
+            For rejected updates, update difficulties, update limit reached or other unresolved issues. If you want to update your Aadhaar details, select "Update My Aadhaar Details".
+        </span>
+
+    </span>
+
+</button>
+
+    </div>
+  </section>
+  <section class="flow-section hidden" id="helpTopicsSection">
+
+    <div class="step-pill" data-i18n="step_2">Step 2</div>
+
+    <h2 class="flow-heading" data-i18n="help_heading">
+        What do you need help with?
+    </h2>
+
+    <div class="choice-grid">
+
+        <button class="choice-card"
+                data-help-topic="dob"
+                aria-pressed="false">
+
+            <span class="choice-icon">
+                <i class="fa-solid fa-calendar-days"></i>
+            </span>
+
+            <strong data-i18n="help_dob">
+                DoB Information
+            </strong>
+
+            <small data-i18n="help_dob_desc">
+                Guidelines and documents required for Date of Birth updates.
+            </small>
+
+        </button>
+
+        <button class="choice-card"
+                data-help-topic="name"
+                aria-pressed="false">
+
+            <span class="choice-icon">
+                <i class="fa-solid fa-user-pen"></i>
+            </span>
+
+            <strong data-i18n="help_name">
+                Name Information
+            </strong>
+
+            <small data-i18n="help_name_desc">
+                Guidelines for partial and full name changes.
+            </small>
+
+        </button>
+
+        <button class="choice-card"
+                data-help-topic="reactivation"
+                aria-pressed="false">
+
+            <span class="choice-icon">
+                <i class="fa-solid fa-id-card"></i>
+            </span>
+
+            <strong data-i18n="help_reactivation">
+                Aadhaar Reactivation Information
+            </strong>
+
+            <small data-i18n="help_reactivation_desc">
+                Steps and requirements for reactivating suspended Aadhaar.
+            </small>
+
+        </button>
+
+        <button class="choice-card"
+                data-help-topic="srn"
+                aria-pressed="false">
+
+            <span class="choice-icon">
+                <i class="fa-solid fa-magnifying-glass"></i>
+            </span>
+
+            <strong data-i18n="help_srn">
+                Check SRN Status
+            </strong>
+
+            <small data-i18n="help_srn_desc">
+                Check the status of your complaint or service request.
+            </small>
+
+        </button>
+
+    </div>
+
+    <button class="back-button"
+            type="button"
+            id="backToServices"
+            data-i18n="flow_back">
+        Back
+    </button>
+
+</section>
+<section class="results-section hidden" id="helpInformationSection">
+
+    <div id="helpDobContent" class="hidden">
+        <h3 class="center-title" data-i18n="instructions.dob_title">📌 DOB Update</h3>
+
+<div class="dob-top">
+
+
+<div class="dob-left">
+<b data-i18n="instructions.dob_without_cert_title">জন্ম प्रमाण पत्र के बिना DOB अपडेट तभी संभव है:</b>
+<ul>
+<li data-i18n="instructions.dob_without_cert_b1">यदि आप 18 साल से ऊपर हैं</li>
+<li data-i18n="instructions.dob_without_cert_b2">और पहली बार DOB अपडेट कर रहे हैं</li>
+<li data-i18n="instructions.dob_without_cert_b3">पूर्व में आधार नामांकन / अपडेट में कभी जन्म प्रमाण पत्र का उपयोग नहीं किया गया हो</li>
+<li data-i18n="instructions.dob_without_cert_b4">पूर्व में आधार नामांकन / अपडेट के समय यदि पासपोर्ट, सर्विस कार्ड, पीपीओ, अथवा मार्कशीट का उपयोग किया गया था, तो पहली बार DOB अपडेट उसी संशोधित दस्तावेज से किया जा सकता है</li>
+</ul>
+</div>
+
+
+<div class="dob-right">
+<b data-i18n="instructions.dob_cert_required_title">जन्म प्रमाण पत्र आवश्यक होगा यदि:</b>
+<ul>
+<li data-i18n="instructions.dob_cert_required_b1">यदि आपकी उम्र 18 साल से कम है</li>
+<li data-i18n="instructions.dob_cert_required_b2">आपकी उम्र 18 साल से ऊपर है और आप पहले जन्मतिथि एक बार अपडेट करवा चुके हैं</li>
+<li data-i18n="instructions.dob_cert_required_b3">पूर्व में आधार नामांकन या अपडेट जन्म प्रमाण पत्र की मदद से किया गया था, तो संशोधित जन्म प्रमाण पत्र पर BRN वही होना चाहिए</li>
+<li data-i18n="instructions.dob_cert_required_b4">पूर्व में आधार नामांकन या अपडेट के समय यदि पासपोर्ट, सर्विस कार्ड, पीपीओ, अथवा मार्कशीट का उपयोग नहीं किया गया था</li>
+</ul>
+</div>
+
+</div>
+
+
+<table class="dob-table">
+<tr>
+<th data-i18n="instructions.dob_table_th_situation">स्थिति</th>
+<th data-i18n="instructions.dob_table_th_docs">आवश्यक दस्तावेज</th>
+</tr>
+
+<tr>
+<td data-i18n="instructions.dob_table_row1_sit">ऑपरेटर की टाइपिंग त्रुटि (केवल डेटा एंट्री त्रुटि के मामलों में लागू)</td>
+<td data-i18n="instructions.dob_table_row1_doc">वही दस्तावेज जो पूर्व में उपयोग किया गया था + Annexure‑2 (18+) / Annexure‑2(A) (<18)</td>
+</tr>
+
+<tr>
+<td data-i18n="instructions.dob_table_row2_sit">मैनुअल जन्म प्रमाण पत्र</td>
+<td data-i18n="instructions.dob_table_row2_doc">QR‑Code जन्म प्रमाण पत्र में परिवर्तित कराना आवश्यक जो कि प्रमाण पत्र https://dc.crsorgi.gov.in/crs/ पर सत्यापित होना चाहिए</td>
+</tr>
+</table>
+
+
+<div class="dob-annex">
+<span data-i18n="instructions.dob_sop_download">
+        SOP / Annexure Download:
+    </span> 
+<a href="https://uidai.gov.in/images/SOP_for_DOB_update.pdf" target="_blank" data-i18n="instructions.dob_sop_click">
+Click Here (पेज नंबर 8-13 पर अपनी स्थिति के हिसाब से Annexure भरें।)
+</a>
+</div>
+<div class="dob-extra">
+
+<div class="dob-steps">
+
+
+<div class="dob-text">
+
+<ol>
+<li data-i18n="instructions.dob_step1">जन्मतिथि अनुरोध under process का SMS प्राप्त होने के बाद (EID)/(SID) को ई-मेल के माध्यम से help@uidai.gov.in पर भेजें</li>
+
+<li data-i18n="instructions.dob_step2">ई-मेल के subject में "<span class="officeShortName"></span> DOB update" के बाद 28 अंकों की नामांकन पहचान संख्या (EID)/(SID) लिखें</li>
+
+<li data-i18n="instructions.dob_step3">EID के लिए नामांकन पर्ची देखें: नामांकन पहचान संख्या (14 अंक) लिखें (जैसे: 1234/56789/48261</b>)</li>
+
+<li data-i18n="instructions.dob_step4">पर्ची में दी गई तारीख को उल्टा लिखें (पहले साल, फिर महीना, फिर दिन </span>) और समय को जैसे है वैसे ही बिना “:” के लिखें</li>
+
+<li data-i18n="instructions.dob_step5">सभी को जोड़कर 28 अंकों का EID तैयार करें (जैसे: 1234567894826120241230123059</b>)</li>
+</ol>
+
+</div>
+</div>
+
+</div>
+
+</div>
+    </div>
+
+    <div id="helpNameContent" class="hidden">
+        <h3 class="center-title" data-i18n="instructions.name_title">📌 Name Update</h3>
+
+<div class="name-top">
+
+
+<div class="name-left">
+<b data-i18n="instructions.name_info_title">नाम संशोधन हेतु आवश्यक जानकारी:</b>
+<ul>
+<li data-i18n="instructions.name_rule1">आधार में नाम में आंशिक परिवर्तन जीवन में केवल दो बार ही किया जा सकता है</li>
+<li data-i18n="instructions.name_rule2"><b>आंशिक नाम परिवर्तन (Minor / Phonetic Correction):</b></li>
+<li>जैसे – विमला → बिमला</li>
+<li>SITA → SEETA</li>
+</ul>
+</div>
+
+
+<div class="name-right">
+<b data-i18n="instructions.name_docs_title">आवश्यक दस्तावेज:</b>
+<ul>
+<li data-i18n="instructions.name_doc1">पासपोर्ट</li>
+<li data-i18n="instructions.name_doc2">मतदाता पहचान पत्र</li>
+<li data-i18n="instructions.name_doc3">ड्राइविंग लाइसेंस</li>
+<li data-i18n="instructions.name_doc4">सरकारी फोटो आईडी कार्ड</li>
+<li data-i18n="instructions.name_doc5">मार्कशीट / प्रमाण पत्र (फोटो युक्त)</li>
+</ul>
+
+<p data-i18n="instructions.name_marriage_note">
+(विवाह के बाद सरनेम बदलने हेतु फोटो युक्त विवाह प्रमाण पत्र आवश्यक)
+</p>
+
+</div>
+
+</div> 
+
+
+
+<div class="dob-extra">
+
+<b data-i18n="instructions.name_full_change_title">पूर्ण नाम परिवर्तन (Full Name Change):</b>
+
+<p data-i18n="instructions.name_full_change_text">
+जैसे – विनोद कुमार → सुरेश कुमार  
+इसके लिए <b>राजपत्र (Gazette Notification)</b> आवश्यक है।
+</p>
+
+<p data-i18n="instructions.gazette_office_label">Gazette कार्यालय:</p>
+
+<div id="gazetteOfficeAddress">
+    Government of India, Department of Publication,
+    Civil Lines, Delhi – 110054.
+</div>
+
+</div>
+
+
+
+<div class="reactivation-bottom">
+
+<div class="steps-wrapper">
+
+<div class="reactivation-text">
+
+<ol>
+<li data-i18n="instructions.name_step1">SMS प्राप्त होने के बाद EID/SID को help@uidai.gov.in पर भेजें</li>
+
+<li data-i18n="instructions.name_step2">Subject में "<span class="officeShortName"></span> Name update" लिखें</li>
+
+<li data-i18n="instructions.name_step3">EID (14 अंक) नामांकन पर्ची से देखें (जैसे: <b style="color:red;">1234/56789/48261</b>)</li>
+
+<li data-i18n="instructions.name_step4">तारीख उल्टा लिखें (<span style="color:blue;">पहले साल, फिर महीना, फिर दिन</span>) और समय बिना ":" के लिखें</li>
+
+<li data-i18n="instructions.name_step5">सभी को जोड़कर 28 अंकों का EID बनाएं</li>
+
+</ol>
+
+</div>
+
+</div>
+
+</div>
+    </div>
+
+    <div id="helpReactivationContent" class="hidden">
+        <h3 class="center-title" data-i18n="instructions.reactivation_title">📌 Aadhaar Reactivation/ निष्क्रिय आधार को पुनः सक्रिय करने हेतु</h3>
+<div class="reactivation-top">
+<p data-i18n="instructions.reactivation_intro">
+यदि आपके द्वारा फर्जी दस्तावेजों का प्रयोग करते हुए पूर्व में जन्मतिथि में संशोधन कराया / प्रयास किया गया है एवं आपका आधार निष्क्रिय हो गया है, साथ ही निम्न मैसेज प्राप्त हुआ है -
+</p>
+<p style="font-weight:bold;" data-i18n="instructions.reactivation_sms">
+“Dear Resident, the enrolment with UID XXXX XXXX XXXX has been suspended. You will need to update your biometrics. 
+Please contact 1947 for any further query.”
+</p>
+
+<p data-i18n="instructions.reactivation_upload_text">
+इस स्थिति में, आधार को पुनः सक्रिय करने हेतु आधार सेवा केंद्र पर जाकर पूर्ण बायोमेट्रिक अपडेट (चेहरा, आईरिस और उंगलियाँ) के साथ (क्यू आर कोड सत्यापन युक्त )डिजिटल जन्म प्रमाण पत्र और एक अनिवार्य शपथ पत्र (Annexure-III/IIIA) अपलोड करें, इसके उपरांत कृपया SID/EID को help@uidai.gov.in पर भेजें
+</p>
+
+</div>
+<div class="dob-annex">
+<span data-i18n="instructions.dob_sop_download">
+        SOP / Annexure Download:
+    </span>
+<a href="https://uidai.gov.in/images/SOP_for_DOB_update.pdf" target="_blank" data-i18n="instructions.dob_sop_click">
+Click Here (पेज नंबर 8-13 पर अपनी स्थिति के हिसाब से Annexure भरें।)
+</a>
+</div>
+<div class="reactivation-bottom">
+<div class="steps-wrapper">
+<div class="reactivation-text">
+
+<ol>
+<li data-i18n="instructions.reactivation_step1">आधार निष्क्रिय का SMS प्राप्त होने के बाद (EID)/ (SID) को ई- मेल के माध्यम से help@uidai.gov.in पर भेजें</li>
+
+<li data-i18n="instructions.reactivation_step2">ई- मेल के subject में <span class="officeShortName"></span> Aadhaar Reactivation के बाद 28 अंकों की नामांकन पहचान संख्या (EID)/ (SID) लिखे।</li>
+
+<li data-i18n="instructions.reactivation_step3">नामांकन पर्ची से EID देखें (जैसे: 1234/56789/48261</b>)</li>
+
+<li data-i18n="instructions.reactivation_step4">पर्ची में दी गई तारीख उल्टा लिखें (पहले साल, फिर महीना, फिर दिन</span>) और समय को जैसे है वैसे ही बिना “:” के लिखें</li>
+
+<li data-i18n="instructions.reactivation_step5">अब इन सभी को जोड़ दें इससे 28 अंकों का EID तैयार हो जाएगा (जैसे: 1234567894826120241230123059)</li>
+
+</ol>
+</div>
+
+</div> 
+
+</div>
+    </div>
+
+    <div id="helpSrnContent" class="hidden">
+        <div class="faq-box grievance-box">
+<h3 class="center-title" data-i18n="instructions.grievance_title">📌 Complain/ Grievance/ SRN Status Check</h3>
+<ul>
+<li data-i18n="instructions.grievance_bullet1">अपनी नवीनतम शिकायत/ Complain/ Grievance/ SRN/ EID संख्या की जाँच करें</li>
+<li data-i18n="instructions.grievance_bullet2">ऑनलाइन स्टेटस देखें</li>
+</ul>
+<span data-i18n="instructions.grievance_click_text">Click to check your status:</span>  
+<a class="faq-link" href="https://share.google/gxYlt2EtJFlpWKUCy" target="_blank" data-i18n="form.buttons.check_status">
+Check Status
+</a>
+
+</div>
+    </div>
+
+    <button class="back-button"
+            id="backToHelpTopics"
+            type="button"
+            data-i18n="flow_back">
+        Back
+    </button>
+
+</section>
+
+  <div class="flow-arrow hidden" id="stepArrow" aria-hidden="true">↓</div>
+
+  
+<section class="flow-section hidden" id="updateTypeSection">
+    <div class="step-pill" data-i18n="step_2">
+    Step 2
+</div>
+
+    <h2 class="flow-heading" data-i18n="flow_choose_update">
+        What would you like to update?
+    </h2>
+
+    <div class="choice-grid update-grid">
+
+        <!-- Mobile Number + Email -->
+        <button class="choice-card"
+                data-update="mobile_email"
+                aria-pressed="false">
+
+            <span class="choice-icon">
+                <i class="fa-solid fa-mobile-screen-button"></i>
+                <i class="fa-solid fa-envelope"></i>
+            </span>
+
+            <strong data-i18n="mobile_email_heading">
+    Mobile Number & Email
+</strong>
+
+        </button>
+
+        <!-- Address -->
+        <button class="choice-card"
+                data-update="address"
+                aria-pressed="false">
+
+            <span class="choice-icon">
+                <i class="fa-solid fa-house"></i>
+            </span>
+
+            <strong data-i18n="flow_address">Address</strong>
+
+        </button>
+<!-- Aadhaar Reactivation -->
+<button class="choice-card"
+        data-update="reactivation"
+        aria-pressed="false"
+        style="--choice-color:#087f67;--choice-tint:#e3f6f0">
+
+    <span class="choice-icon" style="color:#087f67">
+        <i class="fa-solid fa-id-card-clip"></i>
+    </span>
+
+    <strong data-i18n="flow_reactivation">
+        Reactivation of Aadhaar
+    </strong>
+
+    <small data-i18n="flow_reactivation_desc">
+        For reactivating suspended Aadhaar.
+    </small>
+
+</button>
+        <!-- Other Updates -->
+        <!-- Other Updates -->
+<button class="choice-card other-updates-card"
+        data-update="other"
+        aria-pressed="false">
+
+    <span class="other-update-badge"
+          data-i18n="other_services_badge">
+        Multiple Services
+    </span>
+
+    <span class="choice-icon other-update-icon">
+        <i class="fa-solid fa-id-card"></i>
+    </span>
+
+    <strong data-i18n="flow_other">
+        Other Updates
+    </strong>
+
+    <small data-i18n="flow_other_desc">
+        Name, Date of Birth, Gender, Photo, Fingerprint
+    </small>
+
+    <span class="other-update-hint"
+          data-i18n="other_services_hint">
+        Explore additional services →
+    </span>
+
+</button>
+
+    </div>
+</section>
+
+
+  <section class="results-section hidden" id="resultsSection">
+    <div class="step-pill" id="resultsStep" data-i18n="next_step">Next Step</div>
+    <h2 class="flow-heading" id="resultsHeading">Available services</h2>
+    <div class="results-grid" id="resultsGrid"></div>
+    <button class="back-button" id="startOver" type="button" data-i18n="flow_start_over">Start over</button>
+  </section>
+</main>
+
+<!-- Floating Aadhaar mascot + ASK finder -->
+<button class="ask-finder-launcher" id="askFinderLauncher" type="button"
+        aria-expanded="false" aria-controls="askFinderPanel">
+  <img src="./assets/mascot.png" alt="" aria-hidden="true">
+  <span>
+    <span data-i18n="ask_finder_title">Find an Aadhaar Seva Kendra</span>
+    <small data-i18n="ask_finder_subtitle">Choose your State &amp; District</small>
+  </span>
+</button>
+
+<section class="ask-finder-panel" id="askFinderPanel" role="dialog"
+         aria-modal="false" aria-labelledby="askFinderTitle" hidden>
+  <div class="ask-finder-head">
+    <img src="./assets/mascot.png" alt="Aadhaar mascot">
+    <div class="ask-finder-heading">
+      <strong id="askFinderTitle" data-i18n="ask_finder_heading">Find an ASK Near You</strong>
+      <p data-i18n="ask_finder_description">Select your state and district to locate an Aadhaar Seva Kendra.</p>
+    </div>
+    <button class="ask-finder-close" id="askFinderClose" type="button"
+            aria-label="Close" data-i18n-aria-label="ask_finder_close">×</button>
+  </div>
+  <div class="ask-finder-body">
+    <div class="ask-finder-field">
+      <label for="askStateSelect" data-i18n="ask_finder_state_label">Select State</label>
+      <select id="askStateSelect">
+        <option value="" data-i18n="ask_finder_state_placeholder">-- Choose State / Union Territory --</option>
+      </select>
+    </div>
+    <div class="ask-finder-field">
+      <label for="askDistrictSelect" data-i18n="ask_finder_district_label">Select District</label>
+      <select id="askDistrictSelect" disabled>
+        <option value="" data-i18n="ask_finder_select_state_first">-- Select State first --</option>
+      </select>
+    </div>
+    <div id="askFinderResults" aria-live="polite">
+      <div class="ask-finder-empty" data-i18n="ask_finder_select_district">Now select your District to view the ASK address and Google Maps location.</div>
+    </div>
+  </div>
+</section>
+
+
+<template id="appointmentCardTemplate">
+  <article class="service-card appointment-card">
+    <div class="service-card-kicker">
+    <span class="card-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4.5" width="18" height="16" rx="2.5"/><line x1="3" y1="9.5" x2="21" y2="9.5"/><line x1="8" y1="2.5" x2="8" y2="6.5"/><line x1="16" y1="2.5" x2="16" y2="6.5"/></svg></span>
+    <p class="service-kicker" data-i18n="appointment_kicker">Plan your visit</p>
+    </div>
+    <h3 data-i18n="appointment_title">Book an ASK Appointment</h3>
+    <p data-i18n="appointment_description">Schedule a visit to an Aadhaar Seva Kendra (ASK) at your preferred available date and time.</p>
+    <div class="card-note" data-i18n="appointment_note">For enrolment and eligible updates in your Aadhaar.</div>
+    <a class="service-button" href="https://bookappointment.uidai.gov.in/" target="_blank" rel="noopener noreferrer" data-i18n="appointment_button">Book an Appointment</a>
+  </article>
+</template>
+
+<template id="walkinCardTemplate">
+  <article class="service-card walkin-card">
+    <div class="service-card-kicker">
+    <span class="card-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9V7a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v2a2.5 2.5 0 0 0 0 6v2a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-2a2.5 2.5 0 0 0 0-6z"/><line x1="14" y1="6" x2="14" y2="18" stroke-dasharray="2 2.5"/></svg></span>
+    <p class="service-kicker" data-i18n="walkin_kicker">For nearby walk-in access</p>
+    </div>
+    <h3 data-i18n="walkin_title">Walk-in Token</h3>
+    <p data-i18n="walkin_description">Get a token for an Aadhaar Seva Kendra (ASK) visit near you, without booking an appointment.</p>
+    <div class="coming-soon" data-i18n="coming_soon">Coming Soon</div>
+  </article>
+</template>
+
+
+<template id="appCardTemplate">
+  <article class="service-card app-card">
+
+    <div class="app-body">
+
+      <div class="app-main">
+
+        <p class="service-kicker" data-i18n="app_kicker">
+          DIGITAL SERVICE
+        </p>
+
+        <!-- Three service icons -->
+        <div class="app-feature-grid">
+
+          <div class="app-feature">
+            <span class="feature-icon" aria-hidden="true">☎</span>
+            <span data-i18n="mobile_number">Mobile Number</span>
+          </div>
+
+          <div class="app-feature">
+            <span class="feature-icon" aria-hidden="true">⌂</span>
+            <span data-i18n="address">Address</span>
+          </div>
+
+          <div class="app-feature">
+            <span class="feature-icon" aria-hidden="true">✉</span>
+            <span data-i18n="email_id">Email ID</span>
+          </div>
+
+        </div>
+
+        <p class="app-description" data-i18n="app_description">
+          Update your mobile number, address and email from the
+          comfort of your home using the new Aadhaar app.
+        </p>
+
+      </div>
+
+      <div class="app-side">
+
+        <div class="card-note" data-i18n="app_note">
+          Download the new Aadhaar app to access these services.
+        </div>
+
+        <div class="app-links">
+
+<a class="service-button secondary"
+   href="https://play.google.com/store/apps/details?id=in.gov.uidai.pehchaan"
+   target="_blank"
+   rel="noopener noreferrer"
+   data-i18n-aria-label="android_download_aria">
+
+    <i class="fa-brands fa-google-play" aria-hidden="true"></i>
+    <span data-i18n="android_download">Download for Android</span>
+
+</a>
+
+<a class="service-button secondary"
+   href="https://apps.apple.com/in/app/aadhaar/id6744029871"
+   target="_blank"
+   rel="noopener noreferrer"
+   data-i18n-aria-label="ios_download_aria">
+
+    <i class="fa-brands fa-apple" aria-hidden="true"></i>
+    <span data-i18n="ios_download">Download for iPhone (iOS)</span>
+
+</a>
+
+</div>
+
+      </div>
+
+    </div>
+
+  </article>
+</template>
+
+<template id="websiteCardTemplate">
+    <article class="service-card website-card">
+
+        <div class="website-content">
+
+            <div class="website-info">
+
+                <div class="service-card-kicker">
+                    <span class="card-icon" aria-hidden="true">
+                        <svg viewBox="0 0 24 24"
+                             fill="none"
+                             stroke="currentColor"
+                             stroke-width="2"
+                             stroke-linecap="round"
+                             stroke-linejoin="round">
+
+                            <circle cx="12" cy="12" r="10"/>
+                            <path d="M2 12h20"/>
+                            <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10"/>
+                            <path d="M12 2a15.3 15.3 0 0 0-4 10 15.3 15.3 0 0 0 4 10"/>
+
+                        </svg>
+                    </span>
+
+                    <p class="service-kicker" data-i18n="website_kicker">
+    OFFICIAL UIDAI PORTAL
+</p>
+                </div>
+
+                <h3 data-i18n="website_title">UIDAI Official Website</h3>
+
+                <p data-i18n="website_description">
+    Visit the official UIDAI website to explore Aadhaar
+    services, online facilities, important updates and
+    other Aadhaar-related information.
+</p>
+
+            </div>
+
+            <a
+    class="service-button website-button"
+    href="https://uidai.gov.in/"
+    target="_blank"
+    rel="noopener noreferrer"
+>
+    <i class="fa-solid fa-arrow-up-right-from-square"></i>
+    <span data-i18n="website_button">Visit UIDAI Website</span>
+</a>
+
+        </div>
+
+    </article>
+</template>
+
+<!-- Grievance Contact Options -->
+<template id="grievanceContactTemplate">
+
+    <div class="grievance-contact-grid">
+
+        <!-- Call UIDAI Helpline -->
+        <a href="tel:1947"
+           class="grievance-contact-card phone"
+           aria-label="Call UIDAI helpline at 1947">
+
+            <span class="grievance-contact-icon">
+                <i class="fa-solid fa-phone-volume"></i>
+            </span>
+
+            <h3 data-i18n="helpline_title">Call UIDAI Helpline</h3>
+
+            <span class="contact-number">1947</span>
+
+            <p data-i18n="helpline_description">
+    For queries, complaints, assistance and grievance resolution,
+    contact the UIDAI toll-free helpline.
+</p>
+
+            <span class="contact-action">
+    <i class="fa-solid fa-phone"></i>
+    <span data-i18n="helpline_action">Call on 1947 – Click Here</span>
+</span>
+
+        </a>
+
+
+        <!-- Email UIDAI -->
+        <a href="mailto:help@uidai.gov.in"
+           class="grievance-contact-card email"
+           aria-label="Email UIDAI at help@uidai.gov.in">
+
+            <span class="grievance-contact-icon">
+                <i class="fa-solid fa-envelope"></i>
+            </span>
+
+            <h3 data-i18n="email_title">Email UIDAI Helpdesk</h3>
+
+            <span class="contact-number"
+                  style="font-size:17px;">
+                help@uidai.gov.in
+            </span>
+
+            <p data-i18n="email_description">
+    For assistance and grievance-related queries,
+    write to the UIDAI helpdesk through email.
+</p>
+
+            <span class="contact-action">
+    <i class="fa-solid fa-paper-plane"></i>
+    <span data-i18n="email_action">Email UIDAI – Click Here</span>
+</span>
+
+        </a>
+
+    </div>
+
+</template>
+
+
+<template id="roCardTemplate">
+  <article class="service-card ro-card">
+    <div class="service-card-kicker">
+    <span class="card-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21h18"/><path d="M5 21V9l7-5 7 5v12"/><path d="M9 21v-6h6v6"/><line x1="12" y1="9" x2="12" y2="9.01"/></svg></span>
+    <p class="service-kicker" data-i18n="ro_kicker">For grievances and assistance</p>
+    </div>
+    <h3 data-i18n="ro_title">Regional Office Token Booking</h3>
+    <p data-i18n="ro_description">For unresolved Aadhaar grievances requiring RO-level intervention.</p>
+    <div class="card-note ro-warning"><strong data-i18n="ro_warning_title">No enrolment or update is done here.</strong><br><span data-i18n="ro_warning_description">For enrolment and updates, visit an Aadhaar Seva Kendra (ASK).</span></div>
+    <div class="free-service-notice">
+    <span class="free-service-icon" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none"
+             stroke="currentColor" stroke-width="2.5"
+             stroke-linecap="round" stroke-linejoin="round">
+            <path d="M20 6L9 17l-5-5"/>
+            <circle cx="12" cy="12" r="10"/>
+        </svg>
+    </span>
+
+    <div>
+    <strong data-i18n="free_service_title">
+        This Service Is Free of Cost
+    </strong>
+
+    <small data-i18n="free_service_description">
+        No payment or service charge is required.
+    </small>
+</div>
+</div>
+<button
+            class="service-button state-continue-button"
+            type="button"
+            id="continueRO"
+            data-i18n="continue">
+            Continue
+        </button>
+
+  </article>
+</template>
+
+<script>
+(function () {
+  const serviceTypeSection = document.getElementById("serviceTypeSection");
+  const updateTypeSection = document.getElementById("updateTypeSection");
+  const resultsSection = document.getElementById("resultsSection");
+  const resultsGrid = document.getElementById("resultsGrid");
+  const resultsHeading = document.getElementById("resultsHeading");
+  const stepArrow = document.getElementById("stepArrow");
+
+  function scrollToSection(element) {
+    requestAnimationFrame(() => {
+      element.scrollIntoView({ behavior: "smooth", block: "nearest" });
+    });
+  }
+
+  function cloneTemplate(id) {
+    return document.getElementById(id).content.cloneNode(true);
+  }
+  const helpTopicsSection =
+    document.getElementById("helpTopicsSection");
+
+const helpInformationSection =
+    document.getElementById("helpInformationSection");
+
+const helpPanels = {
+    dob: document.getElementById("helpDobContent"),
+    name: document.getElementById("helpNameContent"),
+    reactivation: document.getElementById("helpReactivationContent"),
+    srn: document.getElementById("helpSrnContent")
+};
+
+function hideHelpInformation() {
+
+    Object.values(helpPanels).forEach(panel => {
+        panel.classList.add("hidden");
+    });
+
+    helpInformationSection.classList.add("hidden");
+}
+
+function showHelpTopic(topic) {
+
+    hideHelpInformation();
+
+    Object.values(helpPanels).forEach(panel => {
+        panel.classList.add("hidden");
+    });
+
+    helpPanels[topic].classList.remove("hidden");
+
+    helpInformationSection.classList.remove("hidden");
+
+    if (window.i18n?.translatePage) {
+        window.i18n.translatePage();
+    } else if (window.translatePage) {
+        window.translatePage();
+    }
+
+    scrollToSection(helpInformationSection);
+}
+// Need Help card
+serviceTypeSection
+    .querySelector('[data-service="need_help"]')
+    .addEventListener("click", () => {
+
+        resetPressed(serviceTypeSection);
+
+        serviceTypeSection
+            .querySelector('[data-service="need_help"]')
+            .setAttribute("aria-pressed", "true");
+
+        updateTypeSection.classList.add("hidden");
+        resultsSection.classList.add("hidden");
+
+        stepArrow.classList.add("hidden");
+
+        hideHelpInformation();
+
+        helpTopicsSection.classList.remove("hidden");
+
+        scrollToSection(helpTopicsSection);
+    });
+
+
+// Four information cards
+helpTopicsSection
+    .querySelectorAll("[data-help-topic]")
+    .forEach(button => {
+
+        button.addEventListener("click", () => {
+
+            resetPressed(helpTopicsSection);
+
+            button.setAttribute("aria-pressed", "true");
+
+            showHelpTopic(button.dataset.helpTopic);
+
+        });
+
+    });
+
+
+// Back to main services
+document.getElementById("backToServices")
+    .addEventListener("click", () => {
+
+        helpTopicsSection.classList.add("hidden");
+        hideHelpInformation();
+
+        resetPressed(serviceTypeSection);
+
+        scrollToSection(serviceTypeSection);
+    });
+
+
+// Back to information selection
+document.getElementById("backToHelpTopics")
+    .addEventListener("click", () => {
+
+        hideHelpInformation();
+
+        resetPressed(helpTopicsSection);
+
+        scrollToSection(helpTopicsSection);
+    });
+  
+function showResults(title, cards, layout = "") {
+    resultsGrid.replaceChildren();
+
+    resultsHeading.textContent = title;
+
+    cards.forEach(id => {
+        resultsGrid.appendChild(cloneTemplate(id));
+    });
+
+    resultsGrid.classList.toggle(
+        "one-card",
+        cards.length === 1
+    );
+
+    // Apply special layout only for grievance flow
+    resultsGrid.classList.toggle(
+        "grievance-results",
+        layout === "grievance"
+    );
+
+    resultsSection.classList.remove("hidden");
+
+    // Translate newly inserted cards
+    if (window.i18n && typeof window.i18n.translatePage === "function") {
+        window.i18n.translatePage();
+    } else if (typeof window.translatePage === "function") {
+        window.translatePage();
+    }
+
+    scrollToSection(resultsSection);
+}
+
+
+  function resetPressed(container) {
+    container.querySelectorAll(".choice-card").forEach(button => button.setAttribute("aria-pressed", "false"));
+  }
+
+  serviceTypeSection.querySelectorAll("[data-service]").forEach(button => {
+    button.addEventListener("click", () => {
+      resetPressed(serviceTypeSection);
+      button.setAttribute("aria-pressed", "true");
+      const service = button.dataset.service;
+
+// Need Help has its own dedicated handler
+if (service === "need_help") {
+    return;
+}
+
+// Hide the Need Help flow when another service is selected
+helpTopicsSection.classList.add("hidden");
+hideHelpInformation();
+resetPressed(helpTopicsSection);
+
+updateTypeSection.classList.add("hidden");
+resultsSection.classList.add("hidden");
+
+stepArrow.classList.remove("hidden");
+
+      if (service === "enrollment") {
+    showResults(
+        window.t("book_ask_visit"),
+        [
+            "appointmentCardTemplate",
+            "walkinCardTemplate"
+        ]
+    );
+}
+      else if (service === "update") {
+        updateTypeSection.classList.remove("hidden");
+        scrollToSection(updateTypeSection);
+      
+} else if (service === "grievance") {
+
+    showResults(
+    window.t("grievance_assistance"),
+    [
+        "grievanceContactTemplate",
+        "roCardTemplate"
+    ],
+    "grievance"
+);
+
+}
+
+    });
+  });
+
+  updateTypeSection.querySelectorAll("[data-update]").forEach(button => {
+    button.addEventListener("click", () => {
+      resetPressed(updateTypeSection);
+      button.setAttribute("aria-pressed", "true");
+      const type = button.dataset.update;
+
+if (type === "mobile_email") {
+
+    // Mobile Number & Email Update
+    showResults(
+        window.t("choose_proceed"),
+        [
+            "appCardTemplate",
+            "appointmentCardTemplate",
+            "walkinCardTemplate"
+        ]
+    );
+
+} else if (type === "address") {
+
+    // Address Update
+    showResults(
+        window.t("choose_proceed"),
+        [
+            "appCardTemplate",
+            "websiteCardTemplate",
+            "appointmentCardTemplate",
+            "walkinCardTemplate"
+        ]
+    );
+
+} else if (type === "reactivation") {
+
+    // Aadhaar Reactivation
+    // Show ONLY the ASK Walk-in card
+    showResults(
+        window.t("choose_proceed"),
+        [
+            "walkinCardTemplate"
+        ]
+    ); 
+
+} else if (type === "other") {
+
+    // Other Updates
+    showResults(
+        window.t("choose_proceed"),
+        [
+            "appointmentCardTemplate",
+            "walkinCardTemplate"
+        ]
+    );
+
+}
+    });
+  });
+
+  document.getElementById("startOver").addEventListener("click", () => {
+    resetPressed(serviceTypeSection);
+    resetPressed(updateTypeSection);
+    updateTypeSection.classList.add("hidden");
+    resultsSection.classList.add("hidden");
+    stepArrow.classList.add("hidden");
+    scrollToSection(serviceTypeSection);
+    helpTopicsSection.classList.add("hidden");
+hideHelpInformation();
+resetPressed(helpTopicsSection);
+  });
+
+  document.addEventListener("click", event => {
+    if (event.target && event.target.id === "continueRO") {
+      redirectUser();
+    }
+  });
+
+  window.redirectUser = function () {
+    const state = document.getElementById("stateSelect")?.value;
+    const lang = document.getElementById("languageSelect")?.value || "en";
+    localStorage.setItem("selected_lang", lang);
+    localStorage.setItem("app_lang", lang);
+
+    if (!state) {
+      alert(window.t ? window.t("error", "Please select your State or Union Territory") : "Please select your State or Union Territory");
+      return;
+    }
+
+    const routes = {
+      UP:"/lucknow/", ODSH:"/odisha/", BIH:"/patna/", JHK:"/ranchi/",
+      MH:"/mumbai/", GOA:"/mumbai/", WB:"/kolkata/", LKS:"/kerala/", KER:"/kerala/",
+      TN:"/bengaluru/", PD:"/bengaluru/", KRN:"/bengaluru/",
+      AS:"/guwahati/", AR:"/guwahati/", MN:"/guwahati/", ME:"/guwahati/",
+      MZ:"/guwahati/", NG:"/guwahati/", SK:"/guwahati/", TR:"/guwahati/",
+      GJ:"/gujarat/", DDDNH:"/gujarat/", DL:"/delhi/", RJ:"/delhi/", UK:"/delhi/",
+      PB:"/chandigarh/", HR:"/chandigarh/", HP:"/chandigarh/", JK:"/chandigarh/",
+      CD:"/chandigarh/", LAD:"/chandigarh/", MP:"/bhopal/"
+    };
+    window.location.href = (routes[state] || "/hyderabad/") + "?lang=" + encodeURIComponent(lang);
+  };
+})();
+</script>
+
+
+<script>
+(function () {
+  const askLocations = [{"state":"Maharashtra","district":"Satara","address":"Plot No. 530B/8 Opposite YC College Sadar Bazar Satara, 415001","mapLink":"https://www.google.com/maps/place/UIDAI+-+Aadhaar+Seva+Kendra/@17.6853943,74.0091441,20z/data=!4m6!3m5!1s0x3bc239ec81dc0065:0xb6390c04804152a6!8m2!3d17.6852276!4d74.0091364!16s%2Fg%2F11zwzgrv0w?entry=ttu&g_ep=EgoyMDI2MTEyMy4wIKXMDSoASAFQAw%3D%3D"},{"state":"Maharashtra","district":"Buldhana","address":"DSD Mall, Near Javed Habib, Chaitanya Wade, District Buldhana – 443001","mapLink":"https://www.google.com/maps/place/UIDAI+-+Aadhaar+Seva+Kendra/@20.5327026,76.1800691,19.24z/data=!4m6!3m5!1s0x3bda1dffa33804e5:0x93298ec19f31f5e9!8m2!3d20.5329719!4d76.1808219!16s%2Fg%2F11_05wrjm9?entry=ttu&g_ep=EgoyMDI2MTEyMy4wIKXMDSoASAFQAw%3D%3D"},{"state":"Maharashtra","district":"Akola","address":"Ground floor ruturaj gym near dmart ring road keshav nagar Akola 444004","mapLink":"https://www.google.com/maps/place/UIDAI+-+Aadhaar+Seva+Kendra/@20.6804939,77.0209157,19.34z/data=!4m12!1m5!3m4!2zMjDCsDQwJzUwLjkiTiA3N8KwMDEnMTguMSJF!8m2!3d20.6808!4d77.0217!3m5!1s0x3bd72df02111974d:0x101783ad8e686f55!8m2!3d20.6808779!4d77.0216501!16s%2Fg%2F11_05wq03m?entry=ttu&g_ep=EgoyMDI2MTEyMy4wIKXMDSoASAFQAw%3D%3D"},{"state":"Maharashtra","district":"Latur","address":"Ground Floor, Arvikar Complex, Railway Station Road, Latur-413512","mapLink":"https://www.google.com/maps/place/UIDAI+-+Aadhaar+Seva+Kendra/@18.4178081,76.5688409,20.49z/data=!4m12!1m5!3m4!2zMTjCsDI1JzA0LjEiTiA3NsKwMzQnMTAuMiJF!8m2!3d18.4178!4d76.5695!3m5!1s0x3bcf8300117d5775:0x6bcff07ab8fbe8e5!8m2!3d18.4180332!4d76.5693039!16s%2Fg%2F11zfk2xf19?entry=ttu&g_ep=EgoyMDI2MTEyMy4wIKXMDSoASAFQAw%3D%3D"},{"state":"Maharashtra","district":"Raigad","address":"Old Bhaji Market, Bazar Peth Road Near Laxmi Narayan Temple, Alibaug Raigad - 402201","mapLink":"https://www.google.com/maps/place/UIDAI+-+Aadhaar+Seva+Kendra/@18.6429518,72.8743894,19.25z/data=!4m12!1m5!3m4!2zMTjCsDM4JzM0LjgiTiA3MsKwNTInMjguMiJF!8m2!3d18.643!4d72.8745!3m5!1s0x3be87b8e65ce03a7:0x22aa5874ead3e863!8m2!3d18.6428579!4d72.8744595!16s%2Fg%2F11nv8gjk40?entry=ttu&g_ep=EgoyMDI2MTEyMy4wIKXMDSoASAFQAw%3D%3D"},{"state":"Maharashtra","district":"Yavatmal","address":"Ground floor, Opposite Udyog Bhavan bharti layout yavatmal 445001","mapLink":"https://www.google.com/maps/place/UIDAI+-+Aadhaar+Seva+Kendra/@20.3868532,78.1112027,20.08z/data=!4m12!1m5!3m4!2zMjDCsDIzJzEyLjUiTiA3OMKwMDYnNDAuNyJF!8m2!3d20.3868!4d78.1113!3m5!1s0x3bd3e8a801a12e5b:0xf052d837f206480c!8m2!3d20.3868854!4d78.1110132!16s%2Fg%2F11p2r9rt8x?entry=ttu&g_ep=EgoyMDI2MTEyMy4wIKXMDSoASAFQAw%3D%3D"},{"state":"Maharashtra","district":"Solapur","address":"Ground Floor, S.N.27/5/2 Near RTO Office Vijapur Rd Solapur 413004","mapLink":"https://www.google.com/maps/place/Aadhaar+Seva+Kendra+Solapur/@17.6414095,75.887921,21z/data=!4m6!3m5!1s0x3bc5d1005ddcb293:0x8a5d014c46e5d47f!8m2!3d17.641403!4d75.888313!16s%2Fg%2F11p2j2r7_2?entry=ttu&g_ep=EgoyMDI2MTEyMy4wIKXMDSoASAFQAw%3D%3D"},{"state":"Maharashtra","district":"Mumbai Suburban","address":"DATTANI PLAZA, GALA NO C-14, GROUND FLOOR, BEHIND EAST WEST INDUSTRIAL ESTATE, K A ROAD, SAFED POOL, SAKINAKA - 400072","mapLink":"https://www.google.com/maps/place/Aadhaar+Seva+Kendra+-+Andheri+East/@19.0991,72.8822251,17z/data=!4m12!1m5!3m4!2zMTnCsDA1JzU2LjgiTiA3MsKwNTMnMDUuMyJF!8m2!3d19.0991!4d72.8848!3m5!1s0x3be7c902b0a7864d:0xb8af1dbf9c023daa!8m2!3d19.0982277!4d72.8841779!16s%2Fg%2F11yvmw0kxv?entry=ttu&g_ep=EgoyMDI2MTEyMy4wIKXMDSoASAFQAw%3D%3D"},{"state":"Maharashtra","district":"Nashik","address":"LUNGE MANGAL KARYLAYA PLOT NO 42 SWAMI NARAYAN NAGAR NEW ADGAON NAKA MUMBAI AGRA ROAD - 422003","mapLink":"https://www.google.com/maps/place/Aadhaar+Seva+Kendra,+New+Adgaon+Naka,+Nashik/@20.0119914,73.8140004,19.75z/data=!4m12!1m5!3m4!2zMjDCsDAwJzQzLjIiTiA3M8KwNDgnNTEuMSJF!8m2!3d20.012!4d73.8142!3m5!1s0x3bddeb0bc5dbe33f:0xd3fcbe3971c6edf8!8m2!3d20.0120655!4d73.8142724!16s%2Fg%2F11y_xm9cp2?entry=ttu&g_ep=EgoyMDI2MTEyMy4wIKXMDSoASAFQAw%3D%3D"},{"state":"Maharashtra","district":"Sangli","address":"Ground Floor, Onest Hotel Vijay Nagar Sangli,416416","mapLink":"https://www.google.com/maps/place/Aadhaar+Seva+Kendra+Sangli/@16.8446567,74.609567,19.47z/data=!4m12!1m5!3m4!2zMTbCsDUwJzM5LjUiTiA3NMKwMzYnMzQuOSJF!8m2!3d16.8443!4d74.6097!3m5!1s0x3bc123006a31558d:0x5cf8b968ac5e4012!8m2!3d16.8442857!4d74.6100862!16s%2Fg%2F11nw1d8fhm?entry=ttu&g_ep=EgoyMDI2MTEyMy4wIKXMDSoASAFQAw%3D%3D"},{"state":"Maharashtra","district":"Kolhapur","address":"Sahupuri, 4th Lane, Kolhapur, Maharashtra- 416001","mapLink":"https://www.google.com/maps/place/Aadhaar+Seva+Kendra/@16.700445,74.2362928,19.79z/data=!4m12!1m5!3m4!2zMTbCsDQyJzAxLjQiTiA3NMKwMTQnMTEuNCJF!8m2!3d16.7004!4d74.2365!3m5!1s0x3bc1010047002127:0x10474588050ca5e!8m2!3d16.700294!4d74.2366523!16s%2Fg%2F11nq3cdwdz?entry=ttu&g_ep=EgoyMDI2MTEyMy4wIKXMDSoASAFQAw%3D%3D"},{"state":"Maharashtra","district":"Thane","address":"F103/104, Tower No.4, Vashi Station, International Infotech Park, Sector 30 - 400703","mapLink":"https://www.google.com/maps/place/UIDAI+-+Aadhaar+Seva+Kendra/@19.0633252,72.997354,18z/data=!3m2!4b1!5s0x3be7c14de6cc2937:0x7d7e6434fd6a48e8!4m6!3m5!1s0x3be7c10d6f17e77b:0x895f9b617280f422!8m2!3d19.0633252!4d72.9986415!16s%2Fg%2F11t0pbgp9w?entry=ttu&g_ep=EgoyMDI2MTEyMy4wIKXMDSoASAFQAw%3D%3D"},{"state":"Maharashtra","district":"Nagpur","address":"TCS PASSPORT OFFICE BILQUISH PLAZA SADIQAABAD COLONY, NAGPUR - 440030","mapLink":"https://www.google.com/maps/place/Aadhaar+Seva+Kendra+-+Mankapur/@21.1850311,79.0724813,21z/data=!4m12!1m5!3m4!2zMjHCsDExJzA2LjQiTiA3OcKwMDQnMjMuMiJF!8m2!3d21.1851!4d79.0731!3m5!1s0x3bd4c1e3322546f9:0x22dd04a915e64bd3!8m2!3d21.1849025!4d79.072694!16s%2Fg%2F11h9285598?entry=ttu&g_ep=EgoyMDI2MTEyMy4wIKXMDSoASAFQAw%3D%3D"},{"state":"Maharashtra","district":"Chhatrapati Sambhajinagar","address":"Ground floor, Plot no 20 ghai Chambers, Beside of ICICI Bank Near CIDCO Bridge, Cidco chhatrapati sambhajinagar-431003","mapLink":"https://www.google.com/maps/place/Aadhaar+Seva+Kendra+-+Ghai+Chambers/@19.8752312,75.3627788,19.55z/data=!4m12!1m5!3m4!2zMTnCsDUyJzMwLjciTiA3NcKwMjEnNDYuOCJF!8m2!3d19.8752!4d75.363!3m5!1s0x3bdba3a7e0cd5d0b:0xc75363917f470646!8m2!3d19.8751417!4d75.3630375!16s%2Fg%2F11myzptcrn?entry=ttu&g_ep=EgoyMDI2MTEyMy4wIKXMDSoASAFQAw%3D%3D"},{"state":"Maharashtra","district":"Beed","address":"At- Laxmi Tower, Nagar Naka Road, Nagar Naka, Dist- Beed, PIN- 431122","mapLink":"https://www.google.com/maps/place/UIDAI+-+Aadhaar+Seva+Kendra/@18.9901124,75.7451002,20.82z/data=!4m12!1m5!3m4!2zMTjCsDU5JzI0LjAiTiA3NcKwNDQnNDIuNyJF!8m2!3d18.99!4d75.7452!3m5!1s0x3bc52b0022529f2d:0x364715c04837b31b!8m2!3d18.9900091!4d75.7449768!16s%2Fg%2F11zy31hwfj?entry=ttu&g_ep=EgoyMDI2MTEyMy4wIKXMDSoASAFQAw%3D%3D"},{"state":"Maharashtra","district":"Nandurbar","address":"Ahinsa Chowk, Nalwa Rd, Near Kanyadan Mangal Karyalaya, Nandurbar, Maharashtra, 425412","mapLink":"https://www.google.com/maps/place/UIDAI+-+Aadhaar+Seva+Kendra/@21.375597,74.2371935,20.48z/data=!4m6!3m5!1s0x3bdf0999c7374767:0xdd72c5a91007bd5e!8m2!3d21.3756025!4d74.2373921!16s%2Fg%2F11p1qb4nzt?entry=ttu&g_ep=EgoyMDI2MTEyMy4wIKXMDSoASAFQAw%3D%3D"},{"state":"Maharashtra","district":"Nanded","address":"Mahaveer Chowk, Near Multipurpose High School, Bandha Ghat Road, Vazirabad, Nanded-431601","mapLink":"https://www.google.com/maps/place/UIDAI+-+Aadhaar+Seva+Kendra/@19.1511417,77.3125063,18.7z/data=!4m12!1m5!3m4!2zMTnCsDA5JzAyLjUiTiA3N8KwMTgnNDcuOSJF!8m2!3d19.1507!4d77.3133!3m5!1s0x3bd1d70050824165:0x9be53676c34ab436!8m2!3d19.1506665!4d77.3134665!16s%2Fg%2F11nvzqln7l?entry=ttu&g_ep=EgoyMDI2MTEyMy4wIKXMDSoASAFQAw%3D%3D"},{"state":"Maharashtra","district":"Ahilyanagar","address":"Ground floor, BSNL office, Near Head Post office, Ahmednagar, - 414003","mapLink":"https://www.google.com/maps/place/Aadhar+Centre/@19.095496,74.7468012,20.08z/data=!4m12!1m5!3m4!2zMTnCsDA1JzQ0LjIiTiA3NMKwNDQnNDkuOSJF!8m2!3d19.0956!4d74.7472!3m5!1s0x3bdcb1001c9a1187:0x15d772e08ef6b6d0!8m2!3d19.0956297!4d74.7472476!16s%2Fg%2F11_1m30hx7?entry=ttu&g_ep=EgoyMDI2MTEyMy4wIKXMDSoASAFQAw%3D%3D"},{"state":"Maharashtra","district":"Palghar","address":"First Floor Shop No 104 & 105 Kanchan Imperial,Oopposite IDBI Bank Vishnu Nagar Palghar - 401404","mapLink":"https://www.google.com/maps/place/UIDAI+-+Aadhaar+Seva+Kendra/@19.6958191,72.769389,20.52z/data=!4m12!1m5!3m4!2zMTnCsDQxJzQ0LjkiTiA3MsKwNDYnMDkuOCJF!8m2!3d19.6958!4d72.7694!3m5!1s0x3be71d0055f25081:0x27af8bc32207d54f!8m2!3d19.6958427!4d72.7693947!16s%2Fg%2F11zxddfpfl?entry=ttu&g_ep=EgoyMDI2MTEyMy4wIKXMDSoASAFQAw%3D%3D"},{"state":"Maharashtra","district":"Jalgaon","address":"First floor Mishri heights Plot no 4 vinoba Nagar, shirsoli road Kadri petrol pump near D-mart Jalgaon, 425001","mapLink":"https://www.google.com/maps/place/UIDAI+-+Aadhaar+Seva+Kendra/@20.9896998,75.5649019,19.67z/data=!4m12!1m5!3m4!2zMjDCsDU5JzIyLjYiTiA3NcKwMzMnNTUuNCJF!8m2!3d20.9896!4d75.5654!3m5!1s0x3bd90f0059d73cdb:0xdd0ce957c868d20a!8m2!3d20.9894558!4d75.565185!16s%2Fg%2F11zfs391nx?entry=ttu&g_ep=EgoyMDI2MTEyMy4wIKXMDSoASAFQAw%3D%3D"},{"state":"Maharashtra","district":"Parbhani","address":"Ground Floor, Plot No. 1580, Murli Heights, Dnyaneshwar Nagar Road, Lokmanya Nagar, Parbhani, Maharashtra 431401","mapLink":"https://www.google.com/maps/place/Aadhaar+Seva+Kendra/@19.2667363,76.7849015,21z/data=!4m9!1m2!2m1!1sMurli+Heights,+Dnyaneshwar+Nagar+Road,+Lokmanya+Nagar,+Parbhani,+Maharashtra+431401!3m5!1s0x3bd01900403a95a1:0xe86f026c0f440592!8m2!3d19.2667675!4d76.7850945!16s%2Fg%2F11_0nv03gf?entry=ttu&g_ep=EgoyMDI2MTEyMy4wIKXMDSoASAFQAw%3D%3D"},{"state":"Maharashtra","district":"Jalna","address":"Hasge's Complex, Guru Ganesh Nagar, Ambad Road, Jalna– 431213","mapLink":"https://www.google.com/maps/place/UIDAI+-+Aadhaar+Seva+Kendra/@19.8313893,75.8806601,20z/data=!4m12!1m5!3m4!2zMTnCsDQ5JzUyLjMiTiA3NcKwNTInNTAuOSJF!8m2!3d19.8312!4d75.8808!3m5!1s0x3bda57640f6e24d9:0xb0188444f10d4ed!8m2!3d19.8313085!4d75.8809551!16s%2Fg%2F11p1n4bjml?entry=ttu&g_ep=EgoyMDI2MTEyMy4wIKXMDSoASAFQAw%3D%3D"},{"state":"Goa","district":"South Goa","address":"K Square, Near Horizon, Hospital, Pajifond ,Margao, Goa - 403601","mapLink":"https://www.google.com/maps/place/UIDAI+-+Aadhaar+Seva+Kendra/@15.2748629,73.9627682,19.92z/data=!4m12!1m5!3m4!2zMTXCsDE2JzI5LjMiTiA3M8KwNTcnNDYuOCJF!8m2!3d15.2748!4d73.963!3m5!1s0x3bbfb30052a82b4d:0x4e3320b978267f18!8m2!3d15.2748601!4d73.9631624!16s%2Fg%2F11nvw4nypm?entry=ttu&g_ep=EgoyMDI2MTEyMy4wIKXMDSoASAFQAw%3D%3D"},{"state":"Maharashtra","district":"Amravati","address":"D'Dammagi, Vidhya Bhakti College Road, Opp Collector Office, Amravati - 444602","mapLink":"https://www.google.com/maps/place/UIDAI+-+Aadhaar+Seva+Kendra/@20.9370087,77.7740412,21z/data=!4m12!1m5!3m4!2zMjDCsDU2JzEzLjIiTiA3N8KwNDYnMjcuMSJF!8m2!3d20.937!4d77.7742!3m5!1s0x3bd6a50017ae8bb5:0x8ee77918af154893!8m2!3d20.9370208!4d77.7740432!16s%2Fg%2F11zgqdmpbf?entry=ttu&g_ep=EgoyMDI2MTEyMy4wIKXMDSoASAFQAw%3D%3D"},{"state":"Maharashtra","district":"Chandrapur","address":"Civil Line, Nagpur Road, Chandrapur, Pin-442401","mapLink":"https://www.google.com/maps/place/Aadhaar+Seva+Kendra/@19.9713955,79.2890285,19.87z/data=!4m12!1m5!3m4!2zMTnCsDU4JzE3LjQiTiA3OcKwMTcnMjAuNCJF!8m2!3d19.9715!4d79.289!3m5!1s0x3bd2d7003edaeddd:0xa9ec4fece769c9e6!8m2!3d19.9716505!4d79.2889141!16s%2Fg%2F11z_65k5nk?entry=ttu&g_ep=EgoyMDI2MTEyMy4wIKXMDSoASAFQAw%3D%3D"},{"state":"Maharashtra","district":"Dhule","address":"Padmshree Tower, wadibhokar Road, near dhule panchayat samiti, Dhule - 424002","mapLink":"https://www.google.com/maps/place/UIDAI+-+Aadhaar+Seva+Kendra/@20.918963,74.7676318,19.58z/data=!4m12!1m5!3m4!2zMjDCsDU1JzA4LjgiTiA3NMKwNDYnMDUuMiJF!8m2!3d20.9191!4d74.7681!3m5!1s0x3bdec52e8d7d7e5d:0xe7e64dfb3c10b177!8m2!3d20.9191911!4d74.767751!16s%2Fg%2F11z615v_yz?entry=ttu&g_ep=EgoyMDI2MTEyMy4wIKXMDSoASAFQAw%3D%3D"},{"state":"Maharashtra","district":"Pune","address":"Metro Bhavan, Civil Court interchange Metro Station, First Floor(Entry from Gate No. 2 Side) Nyaymurti Ranade Path, Shivajinagar, Pune, Maharashtra, 411005.","mapLink":"https://www.google.com/maps/place//data=!4m2!3m1!1s0x3bc2c0ff72c9814d:0xc6f88d044e30d048?entry=gemini&utm_source=gemini&utm_campaign=gem-default"},{"state":"Maharashtra","district":"Mumbai City","address":"Citi Tower building, Dr SS Rao Marg opp AshokTower, Parel East, Parel, Mumbai, Maharashtra, 400012.","mapLink":"https://www.google.com/maps/place//data=!4m2!3m1!1s0x3be7cefa72b00931:0xc71afeb9a1cb58e4?entry=gemini&utm_source=gemini&utm_campaign=gem-default"},{"state":"Madhya Pradesh","district":"Bhopal","address":"14 Narayan Nagar, Opposite barkatullah University, Narmdapuram Road , Bhopal , Madhya Pradesh 462026","mapLink":"https://maps.app.goo.gl/Th4wCE4Hi5Hsg3Lt6?g_st=am"},{"state":"Madhya Pradesh","district":"Dhar","address":"99/2, Kailash Nagar, Deendayal Puram, Near PG College, Dhar Naka, Dhar, Madhya Pradesh, PIN-454001","mapLink":"https://maps.app.goo.gl/amtkB9nZTj2Kf3kZA"},{"state":"Madhya Pradesh","district":"Barwani","address":"Ward No 10, Near Punjab National Bank, Anjad Road, Barwani, Madhya Pradesh, PIN-451551","mapLink":"https://maps.app.goo.gl/YSem2KjRs4zRVonj9"},{"state":"Madhya Pradesh","district":"Alirajpur","address":"Maa Soni Palace, Umrali Road, Opposite Radhe Petrol Pump, Alirajpur, Madhya Pradesh, PIN-457887","mapLink":"https://maps.app.goo.gl/pinFboz6Cg6sdyxq7"},{"state":"Madhya Pradesh","district":"Satna","address":"Rajpal Tower near Hotel radha residency Rewa Road,Satna Madhya Pradesh 485001","mapLink":"https://maps.app.goo.gl/SZTgdFd7AEyVG22w8"},{"state":"Madhya Pradesh","district":"Katni","address":"H. No. 381 Ground Floor, Infront of Sant Nirankari Satsang Bhavan, Keran Line Road, Madhav Nagar, Shanti Nagar, Katni, Madhya Pradesh - 483504","mapLink":"https://maps.app.goo.gl/tcVhoEBQYoXMQm8Z9"},{"state":"Madhya Pradesh","district":"Sagar","address":"Plot No. 54, 55 & 56 Inside Ashok Vihar Colony In Front of Bundelkhand Medical College Tili Road, Sagar, Madhya Pradesh – 470002","mapLink":"https://maps.app.goo.gl/A1w7ENJVU39eZvcL9"},{"state":"Madhya Pradesh","district":"Indore","address":"Abhay Prashal, 10 Race course Road opposite IDA building Indore Madhya pradesh ,pin-452003","mapLink":"https://maps.app.goo.gl/MA8HKWEF4sW38FiN9"},{"state":"Madhya Pradesh","district":"Vidisha","address":"ASK Vidisha,Ward No 28, House no 108, Opposite Indian Bank, Main Road Durga Nagar, Vidisha, Madhya Pradesh 464001","mapLink":"https://maps.app.goo.gl/6c9p7GNv5m3fezxk7?g_st=ac"},{"state":"Madhya Pradesh","district":"Raisen","address":"ASK Raisen, House No-11, Ward No-4, Bharat Nagar sanchi road Raisen, Raisen, Madhya Pradesh, 464551","mapLink":"https://maps.app.goo.gl/bYyxErjHSzE5niyW7"},{"state":"Madhya Pradesh","district":"SEONI","address":"first floor, SomWari chowk, Addrees - Ward No.01 Anantam Building, stadium road, Bhairo Ganj, Seoni, Madhya Pradesh 480661","mapLink":"https://maps.app.goo.gl/MzjForXbLyJ6qCEeA"},{"state":"Madhya Pradesh","district":"khargone","address":"38 Shrinath Colony, Gym ke pass, avnigram road, khargone, Madhya Pradesh, 451001","mapLink":"https://maps.app.goo.gl/Gj5uVnEDZx3FbhRQ8"},{"state":"Madhya Pradesh","district":"CHHINDWARA","address":"Chhindwara - Seoni Rd, Nai Abadi, Chhindwara, Madhya Pradesh 480001","mapLink":"https://maps.app.goo.gl/rMxhdwy4YnhkJSrx9"},{"state":"Madhya Pradesh","district":"Shahdol","address":"Address : Ward No. 14, Ambedkar Chowk, Beside Rajendra Talkies, Shahdol, Madhya Pradesh - 484001","mapLink":"https://maps.app.goo.gl/4BXCgJLLNei3FwWK6?g_st=awb"},{"state":"Madhya Pradesh","district":"BALAGHAT","address":"Ward No.11, Address, Dheemartola Rd, near by Bhagvan Hp Gas Agency, Budhi, Balaghat, Madhya Pradesh 481001","mapLink":"https://maps.app.goo.gl/ZbGHyLgAseGbsTQE6"},{"state":"Madhya Pradesh","district":"Betul","address":"Adress -Platinum Tower , First Floor , Badora Chouk ,Front of Mandi Gate Badora ,Betul District & Tehshil - Betul MP Pincode - 460001","mapLink":"https://maps.app.goo.gl/aq2D4amnndMkdnuS6"},{"state":"Madhya Pradesh","district":"Morena","address":"Ground Floor, Ward No 6, Survey Number 953/32, Morenagaon, Next To Indian Overseas Bank, Morena - 476001 (M.P.)","mapLink":"https://maps.app.goo.gl/RwefvpxhNmY9JkbDA?g_st=ac"},{"state":"Madhya Pradesh","district":"Narisinghpur","address":"18/2 Station ganj Galla mandi road in front of SBI Bank Branch near TVS showroom Narsingpur 487001","mapLink":"https://maps.app.goo.gl/U7NiDY1PwtErfuUb9"},{"state":"Madhya Pradesh","district":"Jabalpur","address":"Plot No. 909, Link Road/Ladli Laxmi path, Kachchhpura to Madan Mahal Link Road Sneh Nagar, Kamla Nehru Nagar ward, Jabalpur - 482002 (MP)","mapLink":"https://maps.app.goo.gl/XoA6bA1s7PoERqoQ6"},{"state":"Madhya Pradesh","district":"Mandla","address":"J9F8+2W6, Mandla - Jabalpur Rd, Binjhiya, Gonjhi Ryt., Madhya Pradesh 481661","mapLink":"https://maps.app.goo.gl/qrt1zkEEUCvGcskN6"},{"state":"Madhya Pradesh","district":"Gwalior","address":"14 harsh nager, sachin Tendulkar Marg, New Govindpuri Main road 21 Pin 474011","mapLink":"https://maps.app.goo.gl/Cf84ZPgW48WquoC39"},{"state":"Madhya Pradesh","district":"Mandsaur","address":"Add. 1/2 Aditya Tower Steel Nagar Bhuniyakhedi Mahu Neemuch Road Mandsaur Madhya Pradesh Pin 458001","mapLink":"https://maps.app.goo.gl/c1jnATfkj3xemcKb8"},{"state":"Madhya Pradesh","district":"Khandwa","address":"ASK Khandwa, Opp. Padam Nagar Thana, Bangali Colony Road, Near Swarnim Eye Care and Children Hospital, Khandwa, Madhya Pradesh – 450001.","mapLink":"https://maps.app.goo.gl/zZkMuAxVYbCEAvRW9"},{"state":"Madhya Pradesh","district":"Rewa","address":"Plot no - Zvaatra , Nr Landmark Hotel 15/589 NH-7 Allahabad Road Ratahra Rewa Madhya Pradesh-486001","mapLink":"https://maps.app.goo.gl/M983zJ4GbXZi3LFS8"},{"state":"Madhya Pradesh","district":"Singrauli","address":"1262/2, nawanagar main road, infront of Toyota agency,Majan khurd waidhan district singrauli,madhy pradesh 486887","mapLink":"https://maps.app.goo.gl/F9g6ha5EhyuzGcDW8"},{"state":"Madhya Pradesh","district":"Bhind","address":"ASK Bhind, Khasra No - 607, Gwalior Road, Bhind Nagar , Near Radha Krishna Mandir, Opposite - Mahindra Agencie, Bhind, Madhya Pradesh, 477001","mapLink":"https://maps.app.goo.gl/Ub5g7xMDLwzTHmYv6"},{"state":"Madhya Pradesh","district":"Sidhi","address":"Old Bus Stand infront of BTI College, Gopal Das Rd Sidhi Madhya Pradesh -486661","mapLink":"https://maps.app.goo.gl/21qWUzGvskLtbUeF7?g_st=aw"},{"state":"Madhya Pradesh","district":"Sehore","address":"Shankarlal Kachhi ka Bagicha, Murli Road, Ward No.07, Sehore, Madhya Pradesh -466001","mapLink":"https://maps.google.com/?cid=9800911844571815460&hl=en&gl=in&entry=ac"},{"state":"Madhya Pradesh","district":"Dewas","address":"Aadhaar Sewa Kendra 11 B Nutan Nagar, ward no. 32, zone no.1, Station road, BNP Road, Dewas 4550001 Madhya Pradesh","mapLink":"https://maps.app.goo.gl/azbseiWtt7NwdNGx8"},{"state":"Madhya Pradesh","district":"Tikamgarh","address":"In front of Mahaveer Bal Sanskar School, Jhansi Road, Tikamgarh, Madhya Pradesh -4720001","mapLink":"https://maps.app.goo.gl/mWfuqX2WVQ9PE6u57?g_st=ac"},{"state":"Madhya Pradesh","district":"Shivpuri","address":"ASK Shivpuri, Ground floor , Ward No-31, Do Batti Chauraha, Nearby Vijayvargiya Furniture, Chhatri Road Shivpuri, Madhya Pradesh, 473551","mapLink":"https://maps.app.goo.gl/9k1QgQmthfGYMnsf6?g_st=ac"},{"state":"Madhya Pradesh","district":"Chhatarpur","address":"ASK Chhatarpur Plot no - Ward No. 35 Galaxy Square, Sagar Road Chhatarpur, MP. Pin Code - 471001","mapLink":"https://maps.app.goo.gl/nnG4BJLWqmpFE9CM7"},{"state":"Madhya Pradesh","district":"Ratlam","address":"Mahu road, near MRF tyres Agency,Ratlam, Madhya Pradesh -457001","mapLink":"https://maps.app.goo.gl/f298wn98Q2zs6iD89?g_st=awb"},{"state":"Madhya Pradesh","district":"Ujjain","address":"ASK Ujjain, C10/8 Mahakal Vanijya Kendra, Nanakheda, Ujjain, Madhya Pradesh, 456010","mapLink":"https://maps.app.goo.gl/mpLFHAtep7P5q4VCA?g_st=ac"},{"state":"Madhya Pradesh","district":"Rajgarh","address":"ASK Rajgarh, Beside Labour Office, Post Office Road, Bus Stand, Rajgarh, Madhya Pradesh – 465661.","mapLink":"https://maps.app.goo.gl/JTCMb6YJhvf83ja2A"},{"state":"Madhya Pradesh","district":"Jhabua","address":"H.No 16 anandi lal pareek marg just opposite pg collage jhabua pin code 457661","mapLink":"https://maps.app.goo.gl/ormnhEx48gH4FeQu6"},{"state":"Andhra Pradesh","district":"Kakinada","address":"2nd Floor, Bank of Baroda Building, Temple Street Opp. Tripura Sundari Temple, Temple Street, Kakinada, Kakinada, Andhra Pradesh, 533004","mapLink":"https://share.google/3SjD9XZpIl4e0wTop"},{"state":"Andhra Pradesh","district":"N. T. R","address":"Door No- 33-21-32,Kothagundla Plaza,Aditya Multispeciality dental Clinic,Seetharampuram,Opp Indian Petrol Bunk, , Beside Ramcor , N. T. R, Andhra Pradesh, 520004","mapLink":"https://share.google/NVGQZTIkJUPgHhDWY"},{"state":"Andhra Pradesh","district":"Krishna","address":"Door.NO. 6/117-118,Girish Crest, Kojjilipeta,Kennedy road,Machilipatnam-521001, Krishna District","mapLink":"https://share.google/tcVMAuQHCOYzffYQy"},{"state":"Andhra Pradesh","district":"Eluru","address":"1st Floor, 23B-3-12, Kuralla Rama Mahal Complex, Kasturi Vari Street, Near Old Rama Mahal Theatre, R R Pet, ELURU, Andhra Pradesh - 534002","mapLink":"https://share.google/QnFBOhxVkAEcIrjAV"},{"state":"Andhra Pradesh","district":"Visakhapatnam","address":"3rd Floor, Grand Palace, Dwaraka Nagar, Lane-1, Beside Hotel Sarovar, Visakhapatnam, Andhra, Pradesh-530016.","mapLink":"https://share.google/SDNsAalFMt0TCnaSf"},{"state":"Andhra Pradesh","district":"Prakasam","address":"H.NO 7, Sai Niwas, 1st Floor Harihara Nagar, Siva Prasad Colony, Opp SSN Degree college, Mangamuru road, Ongole, Prakasam Dist, AP, Pin: 523002","mapLink":"https://share.google/6roELV2k4eWoGyezr"},{"state":"Andhra Pradesh","district":"Sri Potti Sriramulu Nellore","address":"25-10-501/A, FirstFloor,PodalakurRoad , Chaithanyapuri,Mahathmagandi Nagar,Kesavulu Nagar,Vedayapalem , Nellore –524004, SPSR Nellore","mapLink":"https://share.google/djIWJPvEAeXgjt8Xg"},{"state":"Andhra Pradesh","district":"Sri Sathya Sai","address":"Yeddula obula Reddy Complex, Main road near MRO office, Enumulapalli (V&P) ,Puttaparthi (Mandal) ,Sri Sathya Sai (Dist), Andhra Pradesh (AP) -Pincode 515134","mapLink":"https://maps.app.goo.gl/s2xdLXE7wncbPd7XA"},{"state":"Andhra Pradesh","district":"Y. S. R","address":"D00r.No: 40/84-2-7-10, 1st floor, Bharath Nagar, Near Old Subbi Reddy College, YSR Kadapa Dist, Andhra Pradesh, Pincode: 516002 Police Station: Own Town Police station, Apsara Circle","mapLink":"https://share.google/XiHovQwkHKl0iGFzC"},{"state":"Andhra Pradesh","district":"Kurnool","address":"Challa Complex Forest Department Office OPP STBC College Ground Dharmapeta Kurnool – 518004.","mapLink":"https://share.google/QxkEkbAcKJMGPHbLU"},{"state":"Andhra Pradesh","district":"Ananthapuramu","address":"PR Residency, #13-2-388, Aadhaar Seva Kendra, 1st floor, Beside of Chandra Hospital, Ramachandra Nagar Ananthapuramu (A.P)-515001","mapLink":"https://share.google/KdaNjrxfvSmcdgcYc"},{"state":"Andhra Pradesh","district":"Guntur","address":"Door. No: 6-3-22, 1 st Floor, Chalapathi building, 3/2 Arundalpet, Guntur-522002","mapLink":"https://share.google/I9enVEn9ukvfMekiz"},{"state":"Andhra Pradesh","district":"Palnadu","address":"12-21-62/A, Satish Nagar, Prakash Nagar, Narasaraopeta, Andhra Pradesh - 522601","mapLink":"https://share.google/EVkoTYfxFa3S16Oer"},{"state":"Andhra Pradesh","district":"Alluri Sitharama Raju","address":"Ground Floor, Kindangi , Paderu , Alluri Seetharama Raju District, AP, 531024","mapLink":"https://share.google/aimode/RuFaNNaK4jp5NfeQu"},{"state":"Andhra Pradesh","district":"East Godavari","address":"Rajbhagya D, Tilak Road, Gandhipuram , Rajamahendravaram , East Godavari, Andhra Pradesh, 533103","mapLink":"https://share.google/tKcW6aP1eWSXMi2al"},{"state":"Andhra Pradesh","district":"West Godavari","address":"3-1-232,P.P ROAD, Y JUNCTION , Old bus stand back side, Bhimavaram,west Godavari, Andhra Pradesh 534202","mapLink":"https://share.google/a2bBp7VJtDKWO9enD"},{"state":"Andhra Pradesh","district":"Srikakulam","address":"Ground floor, Krishna niwas, near rythu Bazar, Illisipuram, Srikakulam-532001","mapLink":"https://share.google/kDK0vP254PZeIDCYL"},{"state":"Andhra Pradesh","district":"Vizianagaram","address":"Up stair of State Bank of India Court Complex, Gandhi Nagar, VT Agraharam, Beside Hero Showroom, Nearby D-mart, Vizianagaram-535004","mapLink":"https://share.google/aCILbZBvgbgnyzKON"},{"state":"Andhra Pradesh","district":"Tirupati","address":"Near War fitness gym, Akkarampalli Road, subbareddy Nagar, Tirupati-517507","mapLink":"https://share.google/AWFTjsRAWx36PKyDi"},{"state":"Andhra Pradesh","district":"Chittoor","address":"16-358, 16-353/1A, Hakeem Saheb Ln, Bapuji Nagar, Thotapalyam, Chittoor, Andhra Pradesh 517001","mapLink":"https://share.google/mulwA5BJLgq1u43rE"},{"state":"Telangana","district":"Hyderabad","address":"first floor (Shop No. S01EE) of the Musarambagh Metro Station, New Malakpet, Hyderabad, Telangana 500036","mapLink":"https://www.google.com/maps/dir//UIDAI+-+Aadhaar+Seva+Kendra,+First+floor,+Shop+No.+S01EE,+Metro+Station+Musarambagh,+Saroor+Nagar,+New+Malakpet,+Hyderabad,+Telangana+500036/@17.5374336,78.4400384,14z/data=!4m8!4m7!1m0!1m5!1m1!1s0x3bcb99b5ec183647:0x2332ece9deeca1c4!2m2!1d78.5124218!2d17.3708209?hl=en&entry=ttu&g_ep=EgoyMDI2MTEyMy4wIKXMDSoASAFQAw%3D%3D"},{"state":"Telangana","district":"Warangal","address":"2nd Floor, Shop No. 7,8 & 9, Kandakatla Gate Way, KU Cross, Naimnagar, Hanamkonda - 506009","mapLink":"https://www.google.com/maps?sca_esv=0c3e8db7a3588658&sxsrf=AKL5yDijWfPrhvwXG08EwN1N2kH2OzXkDw:1796130530738&biw=1280&bih=665&uact=5&gs_lp=Egxnd3Mtd2l6LXNlcnAiWzJuZCBGbG9vciwgU2hvcCBOby4gNyw4ICYgOSwgS2FuZGFrYXRsYSBHYXRlIFdheSwgS1UgQ3Jvc3MsIE5haW1uYWdhciwgSGFuYW1rb25kYSAtIDUwNjAwOQoyGhAAGIAEGIoFGJECGOcGGLQHGOoCGLQC2AEBMh0QLhiABBiKBRiRAhjnBhjHARivARjqAhi0AtgBATIXEAAYgAQYigUYkQIY5wYY6gIYtALYAQEyHRAuGIAEGIoFGJECGOcGGMcBGK8BGOoCGLQC2AEBMh0QLhiABBiKBRiRAhjnBhjHARivARjqAhi0AtgBATIdEC4YgAQYigUYkQIY5wYYxwEYrwEY6gIYtALYAQEyEBAAGAMYjwEY6gIYtALYAQEyEBAAGAMYjwEY6gIYtALYAQEyEBAAGAMYjwEY6gIYtALYAQEyEBAAGAMYjwEY6gIYtALYAQFInwlQugZYugZwAXgBkAEAmAEAoAEAqgEAuAEDyAEA-AEC-AEBmAIBoAIFqAIKmAMF8QX-i0vO9sgAr7oGBAgBGAeSBwExoAcAsgcAuAcAwgcDMi0xyAcEgAgB&um=1&ie=UTF-8&fb=1&gl=in&sa=X&geocode=KRtborHFTzM6MbcdH6EOL4KD&daddr=2nd+Floor,+Shop+NO+:+7,8+%26+9,+Kandakatla+Gateway,+KU+Cross,+Naim+Nagar,+Hanamkonda,+Telangana+506009"},{"state":"Telangana","district":"Karimnagar","address":"Vajaramma towers,First Floor, Bustand road,New boiwada ,mukarampura karimnagar 505001","mapLink":"https://www.google.com/maps?sca_esv=0c3e8db7a3588658&mstk=AUtExfBRaJMp5hubOXVguLa9nQJnmSV-qbPNF1D_jNXQu3ONT2LIogRV1BbP1tcTRsxrZZbe1IV3Xz8BpigiPgEcjW6LpGGzYAkNDDz42bjMEAwR7VvEaDJv00GpjlIACKsn0fA&hl=en&pvq=Cg0vZy8xMXAyMzIzNno4SiRrYXJpbW5hZ2FyIHVpZGFpIGFhZGhhYXIgc2V2YSBrZW5kcmGAAQGQAQE&fvr=1&vet=10CAAQoqAOahcKEwiQyfT8pLKYAxUAAAAAHQAAAAAQCg..i&cs=0&um=1&ie=UTF-8&fb=1&gl=in&sa=X&geocode=KZlIU1sA2cw7MbcIWCG25QMq&daddr=1st+floor,+Aadhaar+Seva+Kendra,+Vajramma+towers,+D,+no+2-3-169/1,+Bus+Stand+Rd,+above+Bank+of+Indian+(BOI)+Kaman,+Ganesh+Nagar,+Karimnagar,+Telangana+505001"},{"state":"Telangana","district":"Ranga Reddy","address":"Plot no 25,26,27, TIN BUILDING, VITTAL RAO NAGAR Hitech City, Vittal Rao Nagar Rd, Madhapur, Telangana 500081","mapLink":"https://www.google.com/maps?sca_esv=0c3e8db7a3588658&biw=1280&bih=665&sxsrf=AKL5yDgdqDEiE7uiLZ32WleJfMPr_lCeBQ:1796130887449&gs_lp=Egxnd3Mtd2l6LXNlcnAiE21hZGhhcHVyIHVpZGFpIGFhZGgqAggBMgYQABgWGB4yAhAmMgsQABiABBiKBRiGAzILEAAYgAQYigUYhgMyCxAAGIAEGIoFGIYDMgsQABiABBiKBRiGAzIIEAAYgAQYogQyCBAAGIAEGKIEMggQABiABBiiBDIFEAAY7wVI4UtQyQdY1DNwAXgBkAEAmAGaAaABxhCqAQQ0LjE1uAEDyAEA-AEBmAIUoAKaEagCFMICFxAAGIAEGIoFGJECGOcGGOoCGLQC2AEBwgIdEC4YgAQYigUYkQIY5wYYxwEYrwEY6gIYtALYAQHCAhQQABjlBhiKAxjnBhjqAhi0AtgBAcICEBAAGAMYjwEY6gIYtALYAQLCAhAQLhgDGI8BGOoCGLQC2AECwgIOEAAYgAQYigUYkQIYsQPCAgsQABiABBiKBRiRAsICChAAGIAEGIoFGEPCAgoQLhiABBiKBRhDwgILEC4YgAQYigUYkQLCAhAQLhiABBiKBRhDGMcBGK8BwgINEAAYgAQYigUYQxixA8ICGRAuGIAEGIoFGEMYlwUY3AQY3gQY4ATYAQLCAhAQABiABBiKBRhDGLEDGIMBwgIFEC4YgATCAg0QLhiABBiKBRhDGLEDwgIIEC4YgAQYsQPCAgsQLhiABBjHARivAcICBRAAGIAEwgIREC4YgAQYigUYkQIYxwEYrwHCAggQABgWGB4YCpgDB_EFG8iJpVIzm8e6BgQIARgHugYGCAIQARgKkgcENC4xNqAHneABsgcEMy4xNrgHkxHCBwYwLjE2LjTIBzWACAE&um=1&ie=UTF-8&fb=1&gl=in&sa=X&geocode=Kf_bEetfkcs7MRTQ4Tk5AiWE&daddr=Plot+no+25,26,27,+TIN+BUILDING,+VITTAL+RAO+NAGAR+Hitech+City,+Vittal+Rao+Nagar+Rd,+Madhapur,+Telangana+500081"},{"state":"Telangana","district":"Mahabubnagar","address":"Essar Complex,1st Floor,above Bajaj Showroom,OLD RTA Office, Ganesh nagar Mahabubnagar - 509001","mapLink":"https://www.google.com/maps?sca_esv=0c3e8db7a3588658&mstk=AUtExfBA1whvKaPaS210lIh2ESKiJV8m47h3RerOyEcAuB7lqGg56NpHFQY_mx8Kf29IO0_pB_eCx5d7A7eoAq5kD7KqR88h4pVq55ZJftWgmrgs6ECO3Np7RJLU8VrKtKFIuHw&hl=en&pvq=Cg0vZy8xMXpnM2JjbmRwSiVtYWhhYnVibmFnYXIgdWlkYWkgYWFkaGFyIHNldmEga2VuZHJhgAEBkAEB&fvr=1&vet=10CAAQoqAOahcKEwigtpa0pbKYAxUAAAAAHQAAAAAQBg..i&cs=0&um=1&ie=UTF-8&fb=1&gl=in&sa=X&geocode=KRF9tBEAJ8o7MQFcnub41WHI&daddr=1st+Floor,+RR+TOWER,+Raichur+-+Mahabubnagar+Rd,+Ganesh+Nagar,+Habeeb+Nagar,+Mahbubnagar,+Telangana+509001"},{"state":"Telangana","district":"Medchal-malkajgiri","address":"SE 01 Metro Station Uppal, Venkateshwara colony, Vijayapuri colony, Uppal ,Medchal malkajgiri 500039 Telangana","mapLink":"https://www.google.com/maps?sca_esv=0c3e8db7a3588658&udm&fvr=1&pvq=Cg0vZy8xMWgweHJ4bnNoIi0KJ21ldHJvIHN0YXRpb24gdWlkYWkgYWFkaGFhciBzZXZhIGtlbmRyYRACGAOJAbwKuB3R1-Gx&lqi=Ci11cHBhbCBtZXRybyBzdGF0aW9uIHVpZGFpIGFhZGhhYXIgc2V2YSBrZW5kcmFIj6b5y4OvgIAIWkMQARACEAMQBBAFEAYYABgEGAUYBiItdXBwYWwgbWV0cm8gc3RhdGlvbiB1aWRhaSBhYWRoYWFyIHNldmEga2VuZHJhkgENYWFkaGFyX2NlbnRlcpoBRENpOURRVWxSUVVOdlpFTm9kSGxqUmpsdlQyeG5NRlJHYXpKa1JUazBZWHBzVlZSSWFFNWlia1pFVWpOYVVtSkZSUkFC-gEECAAQKw&vet=10CAAQoqAOahcKEwiAsOnbpbKYAxUAAAAAHQAAAAAQDg..i&cs=0&um=1&ie=UTF-8&fb=1&gl=in&sa=X&geocode=Kau2fht_mcs7MbwKuB3R1-Gx&daddr=CH36%2B7J2,+Uppal+S.O.,+Postal+Staff+Quarters,+near+Monday+Market,+Uppal,+Telangana+500039"},{"state":"Telangana","district":"Sangareddy","address":"MIG 7 Housing board colony, Opp bank of India Sangareddy 502001","mapLink":"https://www.google.com/maps?sca_esv=0c3e8db7a3588658&udm&fvr=1&pvq=Cg0vZy8xMXAyeHBtdnh4Ih8KGXVpZGFpIGFhZGhhYXIgc2V2YSBrZW5kcmEQAhgDiQG7GpoS1SnJ6w&lqi=CiRzYW5nYXJlZGR5IHVpZGFpIGFhZGhhYXIgc2V2YSBrZW5kcmFaJiIkc2FuZ2FyZWRkeSB1aWRhaSBhYWRoYWFyIHNldmEga2VuZHJhkgERZ292ZXJubWVudF9vZmZpY2U&vet=10CAAQoqAOahcKEwjwn8jtpbKYAxUAAAAAHQAAAAAQCg..i&cs=0&um=1&ie=UTF-8&fb=1&gl=in&sa=X&geocode=KXuWFRgA-cs7MbsamhLVKcnr&daddr=Address:housing+board+colony,+MIG+7,+opp.+Bank+of+India,+near+district+collector+office,+Phase-3,+Sangareddy,+Telangana+502295"},{"state":"Telangana","district":"Adilabad","address":"Ground floor CITU office, Zilla parishad, vidyanagar,Adilabad 504001","mapLink":"https://www.google.com/maps?sca_esv=0c3e8db7a3588658&mstk=AUtExfBX3FiF5GLjHrI0GZRx8ZScFWmDwpYTh2RYsdozxgzMw4as5tDmVkYJB9LMuJ_Zab-imwIwicbJMSeDwsY9ENfMSxQ8KVzTkI1DkipcPzZY_BRkwsa8xURurHeKPhkUcvY&hl=en&pvq=Cg0vZy8xMXp5dm03Z3loSiJBZGlsYWJhZCB1aWRhaSBhYWRoYWFyIHNldmEga2VuZHJhgAEBkAEB&fvr=1&vet=10CAAQoqAOahcKEwiwh7L-pbKYAxUAAAAAHQAAAAAQBg..i&cs=0&um=1&ie=UTF-8&fb=1&gl=in&sa=X&geocode=KZFf3nMAXdI7MTeTFAf4-66V&daddr=MG8H%2BW96,+Vidya+Nagar,+Adilabad,+Telangana+504001"},{"state":"Telangana","district":"Bhadradri Kothagudem","address":"Ground Floor, Main Hospital Road, Medara Basti, Kothagudem,Telangana 507101","mapLink":"https://www.google.com/maps?sca_esv=0c3e8db7a3588658&biw=1280&bih=665&sxsrf=AKL5yDggCND_jm4DZmCDzdhkMXvbRoiFaw:1796131159643&gs_lp=Egxnd3Mtd2l6LXNlcnAiJGJoYWRyYWRyaSAgdWlkYWkgYWFkaGFhciBzZXZhIGtlbmRyYSoICAAYoAEYwwQyCBAhGKABGMMESJ4hUABYsRJwAHgBkAEAmAGtAaABxAmqAQMyLji4AQPIAQD4AQGYAgqgAukJwgIIEAAYCBgHGB7CAgsQABiABBiKBRiGA8ICCBAAGIAEGKIEwgIFEAAY7wXCAgoQIRgKGKABGMMEmAMAkgcDMi44oAe_L7IHAzIuOLgH6QnCBwUwLjguMsgHE4AIAQ&um=1&ie=UTF-8&fb=1&gl=in&sa=X&geocode=KVm_US0AETQ6MagBLZjh6f7T&daddr=13-3-58/24,+GJRJ%2BPWH,+Main+Hospital+Road,+area,+Kothagudem,+Telangana+507101"},{"state":"Telangana","district":"Suryapet","address":"Near Oxford concept school, opposite vrdr theater, 60ft road Suryapet, Telangana 508213","mapLink":"https://www.google.com/maps?sca_esv=0c3e8db7a3588658&udm&fvr=1&pvq=Cg0vZy8xMW52bTQzNjE5Ih8KGXVpZGFpIGFhZGhhYXIgc2V2YSBrZW5kcmEQAhgDiQF_i7tFm-fc9A&lqi=CiJzdXJ5YXBldCB1aWRhaSBhYWRoYWFyIHNldmEga2VuZHJhSKmwhrLqtICACFo2EAEQAhADEAQYABgBGAIYAxgEIiJzdXJ5YXBldCB1aWRhaSBhYWRoYWFyIHNldmEga2VuZHJhkgENYWFkaGFyX2NlbnRlcg&vet=10CAAQoqAOahcKEwi4v46WprKYAxUAAAAAHQAAAAAQLw..i&cs=0&um=1&ie=UTF-8&fb=1&gl=in&sa=X&geocode=KU-iiWQA2zQ6MX-Lu0Wb59z0&daddr=4JQF%2BJWQ+D-Mart,+Oxford+school+road,+Kumnari+Bazaar,+Kummari+Bazar,+Vidyanagar,+Suryapet,+Telangana+508213"},{"state":"Telangana","district":"Nalgonda","address":"H no: 6-9-294/2 Near survey number 1471, near palakendram, Hyd road Padmanagar nalgonda 508001","mapLink":"https://www.google.com/maps?sca_esv=0c3e8db7a3588658&biw=1280&bih=665&sxsrf=AKL5yDguW9rHkZux1J41DRYypJnapOSTtA:1796131209564&uact=5&gs_lp=Egxnd3Mtd2l6LXNlcnAiIk5hbGdvbmRhIHVpZGFpIGFhZGhhYXIgc2V2YSBrZW5kcmEyCBAAGIAEGKIEMggQABiABBiiBDIIEAAYgAQYogQyBRAAGO8FSMMyUJIOWM8rcAF4AJABAJgBigKgAbMRqgEFNi43LjO4AQPIAQD4AQGYAgigAtUIwgIOEAAYgAQYigUYhgMYsAPCAgsQABiABBiiBBiwA8ICCBAAGO8FGLADwgIOEAAYgAQYigUYkQIYtAfCAgsQABiABBiKBRiRAsICCBAAGIAEGLQHwgIFEAAYgATCAgoQIRgKGKABGMMEwgIIECEYoAEYwwSYAwCIBgGQBgqSBwUzLjMuMqAH_0CyBwUyLjMuMrgH0QjCBwUxLjYuMcgHDoAIAQ&um=1&ie=UTF-8&fb=1&gl=in&sa=X&geocode=KQtGG2sAKcs7MX3ztIn_DhNe&daddr=Ground+Floor,+Hyderabad+Rd,+near+Palakendram,+Padma+Nagar,+Nalgonda,+Telangana+508001"},{"state":"Telangana","district":"Khammam","address":"H.no 15/8/1011/A/1 shop 1, 1st floor, Mamatha Hospital Rd, Kaviraj nagar, Khammam Telangana 507002","mapLink":"https://www.google.com/maps?sca_esv=0c3e8db7a3588658&udm&fvr=1&pvq=Cg0vZy8xMXp4a3RjbjR2IhkKE3VpZGFpIGFhZGhhciBjZW50ZXIQAhgDiQELEU48BiEu9g&lqi=CipraGFtbWFtIHVpZGFpIGFhZGhhciBjZW50ZXIgY29udGFjdCBudW1iZXIiAhABSJqh15zyvoCACFonEAEQAhADGAAYASIba2hhbW1hbSB1aWRhaSBhYWRoYXIgY2VudGVykgENYWFkaGFyX2NlbnRlcg&vet=10CAAQoqAOahcKEwiAuOe8prKYAxUAAAAAHQAAAAAQBg..i&cs=0&um=1&ie=UTF-8&fb=1&gl=in&sa=X&geocode=KeG59hHUWTQ6MQsRTjwGIS72&daddr=FIRST+FLOR,+BURGER+KING,+15-8-1011/A/1,+MAMATHA+ROAD,+Dwaraka+Nagar,+Kaviraj+Nagar,+Khammam,+Telangana+507002"},{"state":"Telangana","district":"Kamareddy","address":"1st floor 5-2-186,near baawarchi hotel,National High way7 Kamareddy 503111","mapLink":"https://www.google.com/maps?sca_esv=0c3e8db7a3588658&mstk=AUtExfCY4cooL8TrJkUgDkbCn8L0sXeuvzhloVN4tUsyC2isvREBE6PxDDChjT26IKvvIAHUXqV2jfsSEPvPD57SmOpFrP_6boNFelkZVwqHCC4GaTdBWamQAVDazGJ4Vlqwk64&hl=en&pvq=Cg0vZy8xMXAyeHBrYjVzSiJrYW1hcmVkZHkgdWlkYWkgYWFkaGFyIHNldmEga2VuZHJhgAEBkAEB&fvr=1&vet=10CAAQoqAOahcKEwiAg4HWprKYAxUAAAAAHQAAAAAQCQ..i&cs=0&um=1&ie=UTF-8&fb=1&gl=in&sa=X&geocode=Kddr997hScw7MfkiXpC2q2oq&daddr=1st+Floor,+5-2-186,+NH7,+near+Bawarchi+Hotel,+Vikas+Nagar+Colony,+Kamareddy,+Telangana+503111"},{"state":"Telangana","district":"Nizamabad","address":"Ground Floor, Kotagally munnuru kapu sangham,3-4-198,Beside Canara bank, varni road, Kotagally, Nizamabad, 503001","mapLink":"https://www.google.com/maps/dir//Nagaram+Rd,+Nizamabad,+Telangana/@17.5098749,78.4169139,14z/data=!3m1!4b1!4m8!4m7!1m0!1m5!1m1!1s0x3bcddae43ddd4db5:0x4b7c4f28e8c42d55!2m2!1d78.0813958!2d18.6562132?entry=ttu&g_ep=EgoyMDI2MTEyMy4wIKXMDSoASAFQAw%3D%3D"},{"state":"Odisha","district":"Angul","address":"CRESCENT CONVENTION, IN Front of Police Training Center, Turanga, PS - Angul Town, DIST – Angul, PIN-759122","mapLink":"https://maps.google.com/maps?rlz=1C1YWSX_enIN1240IN1240&sca_esv=10f72c5f285beed7&mstk=AUtExfDgNV8WtXrmQoSwXTKSUZYfKhcf6EMqqxQKHvlGKsaGY9WC01hNVIWa7y1MYLPmIe_r_9JzYPKQzq7BF4OiovB0cytBmJdSS2uIc-Cz6dF_Xjp9fc2i5xeKMzRI_1S4MII&pvq=Cg0vZy8xMW50ZGczMHFwEgooATgKkAEBqAEBSg91aWRhaSBhc2sgYW5ndWyAAQE&fvr=1&vet=10CAAQoqAOahcKEwiwneqakbKYAxUAAAAAHQAAAAAQCA..i&cs=0&um=1&ie=UTF-8&fb=1&gl=in&sa=X&ftid=0x3a18b10035f3c105:0x3e21fd3ffe14eaec"},{"state":"Odisha","district":"Balangir","address":"Ground Floor, At- Satyanarayanpara, PO- Balangir, PS- Balangir, Dist –Balangir, Pin-767001","mapLink":"https://maps.google.com/maps?rlz=1C1YWSX_enIN1240IN1240&sca_esv=10f72c5f285beed7&mstk=AUtExfCglOz4kTjTuYQwFxv7Mu6F5udnlv7d4us8e9TZ8OOUAJeYq6Kd48htT_-u4z4IZhj_o9CTCe6JxfCVgXhG1uOciqbCYsVj92NBg1BSwbrGc-dPAX3Z1AEkxUgYq7UJFig&pvq=Cg0vZy8xMXpmYjlyZ2Y2EgooATgKkAEBqAEBShJ1aWRhaSBhc2sgYmFsYW5naXKAAQE&fvr=1&vet=10CAAQoqAOahcKEwiIzbLlkbKYAxUAAAAAHQAAAAAQCQ..i&cs=0&um=1&ie=UTF-8&fb=1&gl=in&sa=X&ftid=0x3a240f46dd7e968d:0x9691badf388b0d48"},{"state":"Odisha","district":"Baleswar","address":"Muskan Tower, At - Debanpatna, Sunhat Proof Road Near By Axis Bank, Po-Sunhat Dist- Balasore, Pin-756002","mapLink":"https://maps.google.com/maps?rlz=1C1YWSX_enIN1240IN1240&sca_esv=10f72c5f285beed7&mstk=AUtExfAyypV6NUhQkQFWmK0zEOP-hNJ4GYz73EJLXpPX01fOCqcG_KduyXrHUqwen4beZC441-cx8AHpDdcT-xulwggbKdfJyUEijiJZaFkFzqkPwLb-hgYnJ2oSu7kb3kSHFQ0&pvq=Cg0vZy8xMV8wNnZ6NXQxEgooATgKkAEBqAEBShJ1aWRhaSBhc2sgYmFsZXN3YXKAAQE&fvr=1&vet=10CAAQoqAOahcKEwjYzNGUkrKYAxUAAAAAHQAAAAAQCQ..i&cs=0&um=1&ie=UTF-8&fb=1&gl=in&sa=X&ftid=0x3a1cf4e2d2e071b7:0x2c0a8b27f8975d63"},{"state":"Odisha","district":"Bargarh","address":"1st Floor, Jaysingh Complex, Bandhutikra, Bargarh. Odisha, 768048","mapLink":"https://maps.google.com/maps?rlz=1C1YWSX_enIN1240IN1240&sca_esv=10f72c5f285beed7&mstk=AUtExfCOXPYuIi2Y5Ip635akQrL1_RWJebaPY1QRW3aDlgYy9MFYLmaPM6bLY7bgb5iC9adiTL-733TdjrDgnmWWWSTOBCM4qeUFGoxvoDpX-xTR6zhLZgnnq9rO86ouBNcr8mQ&pvq=Cg0vZy8xMXAxXzE2cDV0EgooATgKkAEBqAEBShF1aWRhaSBhc2sgYmFyZ2FyaIABAQ&fvr=1&vet=10CAAQoqAOahcKEwjAzoWukrKYAxUAAAAAHQAAAAAQCQ..i&cs=0&um=1&ie=UTF-8&fb=1&gl=in&sa=X&ftid=0x3a214b000d49ef65:0xbac60bd70ac90a7d"},{"state":"Odisha","district":"Bhadrak","address":"PLOT NO. 672, KHATA NO- 776/1401 DAHANIGADIA, AT. MATHASAHI, P.O. -CHARAMPA, DIST. -BHADRAK-756101.","mapLink":"https://maps.google.com/maps?rlz=1C1YWSX_enIN1240IN1240&sca_esv=10f72c5f285beed7&mstk=AUtExfDP-KqqukqxfHpR3CHhveaJNPeBD2rtmvcySsMik33PzhCuIrRHjwx5IbMAnMTJma39n7VbEhsV4tcJ9qlRB0J041vMdb8gkGqy2ZsVCODf_oUTgBujmXtkXD_WR-S289E&pvq=Cg0vZy8xMW5oejgxenFsEgooATgKkAEBqAEBShF1aWRhaSBhc2sgYmhhZHJha4ABAQ&fvr=1&vet=10CAAQoqAOahcKEwjQmqHBkrKYAxUAAAAAHQAAAAAQCQ..i&cs=0&um=1&ie=UTF-8&fb=1&gl=in&sa=X&ftid=0x3a1c0b000a3a5cb7:0x24e3ee7913166d1"},{"state":"Odisha","district":"Cuttack","address":"First Floor, Plot No -601, Gahmandia, Canal Road, Bajrakabati, Kataka - 753001","mapLink":"https://maps.google.com/maps?rlz=1C1YWSX_enIN1240IN1240&sca_esv=10f72c5f285beed7&fvr=1&pvq=Cg0vZy8xMXp4ZmdidGY1&vet=10CAAQoqAOahcKEwjYxYrkkrKYAxUAAAAAHQAAAAAQEQ..i&cs=0&um=1&ie=UTF-8&fb=1&gl=in&sa=X&ftid=0x3a190d007cf7d3ab:0x786dd1e32aa65fba"},{"state":"Odisha","district":"Dhenkanal","address":"BSNL Office, Dhenkanal Road, Dhenkanal","mapLink":"https://maps.google.com/maps?rlz=1C1YWSX_enIN1240IN1240&sca_esv=10f72c5f285beed7&mstk=AUtExfCL0nfGL4Y5xoJUvBb8v03X2WmVCpdlNtCB3wp1eKrq1kVyRsyDT9OvrGhpotN62GKrwJkF0bsIG_D076N8SG9R_rI1lC4J2uyN5GdnrbPVTEEicvjOcPwrHFuWtjgZ2Y4&pvq=Cg0vZy8xMW50ZHdwMzg5EgooATgKkAEBqAEBShN1aWRhaSBhc2sgZGhlbmthbmFsgAEB&fvr=1&vet=10CAAQoqAOahcKEwjYi5H2krKYAxUAAAAAHQAAAAAQCQ..i&cs=0&um=1&ie=UTF-8&fb=1&gl=in&sa=X&ftid=0x3a18e100786e1f77:0xb20667a155154314"},{"state":"Odisha","district":"Gajapati","address":"Bidyut Nagar, Infront of Honda Showroom, Ranipeta Road, Parlakhemundi, Gajapati 761200, Odisha","mapLink":"https://www.google.com/search?q=Bidyut+Nagar%2C+Infront+of+Honda+Showroom%2C+Ranipeta+Road%2C+Parlakhemundi%2C+Gajapati+%0D%0A761200%2C+Odisha+&sca_esv=67e5070eea655734&rlz=1C1YWSX_enIN1240IN1240&sxsrf=AKL5yDi-oNqStgbK7-j8_u9aNVdCNBjrpQ%3A1796127786433&ei=KrwOa-D_GYiyhvcPup2d8Q4&biw=1280&bih=665&uact=5&oq=Bidyut+Nagar%2C+Infront+of+Honda+Showroom%2C+Ranipeta+Road%2C+Parlakhemundi%2C+Gajapati+%0D%0A761200%2C+Odisha+&gs_lp=Egxnd3Mtd2l6LXNlcnAiYEJpZHl1dCBOYWdhciwgSW5mcm9udCBvZiBIb25kYSBTaG93cm9vbSwgUmFuaXBldGEgUm9hZCwgUGFybGFraGVtdW5kaSwgR2FqYXBhdGkgCjc2MTIwMCwgT2Rpc2hhIDIXEAAYgAQYigUYkQIY5wYY6gIYtALYAQEyFxAAGIAEGIoFGJECGOcGGOoCGLQC2AEBMhcQLhiABBiKBRiRAhjnBhjqAhi0AtgBATIXEC4YgAQYigUYkQIY5wYY6gIYtALYAQEyHRAuGIAEGIoFGJECGOcGGMcBGNEDGOoCGLQC2AEBMhcQABiABBiKBRiRAhjnBhjqAhi0AtgBATIQEAAYAxiPARjqAhi0AtgBATIQEAAYAxiPARjqAhi0AtgBATIQEAAYAxiPARjqAhi0AtgBATIQEAAYAxiPARjqAhi0AtgBAUihCVCZB1iZB3ABeACQAQCYAQCgAQCqAQC4AQPIAQD4AQL4AQGYAgGgAgOoAgqYAwPxBVHOu7XjePNUugYECAEYB5IHATGgBwCyBwC4BwDCBwMwLjHIBwKACAE&sclient=gws-wiz-serp"},{"state":"Odisha","district":"Ganjam","address":"1st Floor, Spectrum Princes, Railway Station, Near SBI Bank, Ram Nagar, Brahmapur, Ganjam- 760005, Odisha","mapLink":"https://maps.google.com/maps?rlz=1C1YWSX_enIN1240IN1240&sca_esv=10f72c5f285beed7&pvq=Cg0vZy8xMW50eWQ4MHRuShB1aWRhaSBhc2sgR2FuamFtgAEB&fvr=1&vet=10CAAQoqAOahcKEwig2dyzk7KYAxUAAAAAHQAAAAAQBQ..i&cs=0&um=1&ie=UTF-8&fb=1&gl=in&sa=X&ftid=0x3a3d5b006b69c349:0xbe96b346b9539de4"},{"state":"Odisha","district":"Jagatsinghapur","address":"Ground Floor, Khata No. 973, Plot No. 1198/2870, C/o Shiva Mohan Senapathy, Markandapur, Near Gandhi Chowk, Bus Stand Road, Jagatsinghpur, Odisha – 754103","mapLink":"https://maps.google.com/maps?rlz=1C1YWSX_enIN1240IN1240&sca_esv=10f72c5f285beed7&fvr=1&pvq=Cg0vZy8xMXAyeHBnZHgz&vet=10CAAQoqAOahcKEwiIwY3Dk7KYAxUAAAAAHQAAAAAQKQ..i&cs=0&um=1&ie=UTF-8&fb=1&gl=in&sa=X&ftid=0x3a19830001d1162d:0xd43c6000a84f67a4"},{"state":"Odisha","district":"Jajpur","address":"Laliteswar Nagar, Near Electric Substation PO – Jajpur PS – Jajpur Dist - Jajpur.","mapLink":"https://maps.google.com/maps?rlz=1C1YWSX_enIN1240IN1240&sca_esv=10f72c5f285beed7&mstk=AUtExfDO7ial5p4vuTiWRIv0beLoOsfuXcRHf28xJweJQcYANyi8wSMWGBZdupNBJBcpYPICx54Y92cpWorIOQC1d-4ecLiJhqfS1jfLnh3aAQkCnBaPmyWCgBFINWwKXoVT1Ro&pvq=Cg0vZy8xMW50ZHdmNm41EgooATgKkAEBqAEBShB1aWRhaSBhc2sgamFqcHVygAEB&fvr=1&vet=10CAAQoqAOahcKEwiw0Objk7KYAxUAAAAAHQAAAAAQCQ..i&cs=0&um=1&ie=UTF-8&fb=1&gl=in&sa=X&ftid=0x3a1be30020d04cab:0x39d54e6ad612d75f"},{"state":"Odisha","district":"Kalahandi","address":"Ground Floor, Gosal Para, Raipur Road, Bhawanipatna, Kalahandi , Odisha. Pin-766001","mapLink":"https://maps.google.com/maps?rlz=1C1YWSX_enIN1240IN1240&sca_esv=10f72c5f285beed7&udm&fvr=1&pvq=Cg0vZy8xMXp5anY1c25xIg8KCXVpZGFpIGFzaxACGAOJATK_OPTvTYCV&lqi=ChN1aWRhaSBhc2sga2FsYWhhbmRpSJbFi432voCACFobEAAQARgAIhN1aWRhaSBhc2sga2FsYWhhbmRpkgENYWFkaGFyX2NlbnRlcg&vet=10CAAQoqAOahcKEwiIs67_k7KYAxUAAAAAHQAAAAAQDQ..i&cs=0&um=1&ie=UTF-8&fb=1&gl=in&sa=X&ftid=0x3a24ef000ccbe259:0x95804deff438bf32"},{"state":"Odisha","district":"Kandhamal","address":"Backside of Hotel Hill View, Hata Pada Road, At/Po - Phulbani, PS-Phulbani Town, DIst-Kandhamal, Pin-762001","mapLink":"https://maps.google.com/maps?rlz=1C1YWSX_enIN1240IN1240&sca_esv=10f72c5f285beed7&mstk=AUtExfBEgW8_KDrJzFC0aqMG6ditNZ9hJcb2aEHW1LQ_zzLh34-Czny_jAJtzhCE4ZSZFhE33EnLYPw-MiM_bd5djztQy33KWMebIVT3iUw-xjH47uOXNH8iff8R5h0HWGkBO_Y&hl=en&pvq=Cg0vZy8xMXAycWtjZF9zShN1aWRhaSBhc2sga2FuZGhhbWFsgAEBkAEB&fvr=1&vet=10CAAQoqAOahcKEwjIn7qSlLKYAxUAAAAAHQAAAAAQCA..i&cs=0&um=1&ie=UTF-8&fb=1&gl=in&sa=X&ftid=0x3a23b302e5eb7fb5:0xceb9e0c88b29fbce"},{"state":"Odisha","district":"Kendrapara","address":"Ground Floor, Plot No: 1270, Khata No:899/2503, Garapur, Kendrapara, Odisha , 754211","mapLink":"https://maps.google.com/maps?rlz=1C1YWSX_enIN1240IN1240&mstk=AUtExfBsJnlxiIA8CA1EASWL-ZWcjd1hf1OLs-OwGsXwk8hWZ6rgGJBuGUa5xnN6lrpBBiyENrUxtQDj7Fa-lHj47ZTwFtDNmE9Q74iM4IKvewYdU8IFc3MqLnZlMjoMJoDMqtU&hl=en&pvq=Cg0vZy8xMXAyeHBmbTU4Sh0yMMKwNTIwMDI4wrAgTiA4NsKwNDE3MDA4wrAgRYABAZABAQ&fvr=1&vet=10CAAQoqAOahcKEwjowcj7mbKYAxUAAAAAHQAAAAAQCA..i&cs=0&um=1&ie=UTF-8&fb=1&gl=in&sa=X&ftid=0x3a1bdb002a73fed7:0xd05aea3b350fdef5"},{"state":"Odisha","district":"Kendujhar","address":"Maa mangala Prasad Hatiatangar, Mochibandha Po- Keonjhar garh, PS-Keonjhar town Dist- Kedujhar, Pin-758001.","mapLink":"https://www.google.com/search?q=Maa+mangala+Prasad+Hatiatangar%2C+Mochibandha+Po-+Keonjhar+garh%2C+PS-Keonjhar+town+Dist-+Kedujhar%2C+Pin-758001.&sca_esv=67e5070eea655734&rlz=1C1YWSX_enIN1240IN1240&sxsrf=AKL5yDj4BnesiEFNQ_HwERgnIVTxicnfoA%3A1796127642612&ei=mrsOa6bsJJu2hvcP6OHj6QY&biw=1280&bih=665&uact=5&oq=Maa+mangala+Prasad+Hatiatangar%2C+Mochibandha+Po-+Keonjhar+garh%2C+PS-Keonjhar+town+Dist-+Kedujhar%2C+Pin-758001.&gs_lp=Egxnd3Mtd2l6LXNlcnAia01hYSBtYW5nYWxhIFByYXNhZCBIYXRpYXRhbmdhciwgTW9jaGliYW5kaGEgUG8tIEtlb25qaGFyIGdhcmgsIFBTLUtlb25qaGFyIHRvd24gRGlzdC0gS2VkdWpoYXIsIFBpbi03NTgwMDEuMhcQLhiABBiKBRiRAhjnBhjqAhi0AtgBATIXEAAYgAQYigUYkQIY5wYY6gIYtALYAQEyFxAuGIAEGIoFGJECGOcGGOoCGLQC2AEBMhQQABjlBhiKAxjnBhjqAhi0AtgBATIUEAAY5QYYigMY5wYY6gIYtALYAQEyFBAAGOUGGIoDGOcGGOoCGLQC2AEBMhQQABjlBhiKAxjnBhjqAhi0AtgBATIUEAAY5QYYigMY5wYY6gIYtALYAQEyFBAAGOUGGIoDGOcGGOoCGLQC2AEBMhQQABjlBhiKAxjnBhjqAhi0AtgBATIQEAAYAxiPARjqAhi0AtgBAjIQEAAYAxiPARjqAhi0AtgBAjIQEAAYAxiPARjqAhi0AtgBAjIQEC4YAxiPARjqAhi0AtgBAjIQEAAYAxiPARjqAhi0AtgBAjIQEAAYAxiPARjqAhi0AtgBAjIQEAAYAxiPARjqAhi0AtgBAjIQEC4YAxiPARjqAhi0AtgBAjIQEAAYAxiPARjqAhi0AtgBAjIQEAAYAxiPARjqAhi0AtgBAkj3ClD9Blj9BnABeAGQAQCYAQCgAQCqAQC4AQPIAQD4AQL4AQGYAgGgAgSoAhSYAwTiAwUSATEgQPEFJs2A3pBjs7W6BgQIARgHugYGCAIQARgKkgcBMaAHALIHALgHAMIHAzItMcgHA4AIAQ&sclient=gws-wiz-serp"},{"state":"Odisha","district":"Khorda","address":"Ground Floor, No A/167, Saheed Nagar, Bhubaneswar, Odisha, 751007","mapLink":"https://maps.google.com/maps?rlz=1C1YWSX_enIN1240IN1240&sca_esv=67e5070eea655734&mstk=AUtExfD2DEeL_ft3XvG91-llogxes6E2RIiSxHpzrX7yrjoDrNFnlTXm80gF6naCKFbHNtt62pKQ4cRJkUDb_zz3LLbcTKIrC6yqIgL7fKVnQjLDWhSKD5Sb_j4VzuUvYMt_hp0&hl=en&pvq=Cg0vZy8xMXQwdmJrajJ6ShZ1aWRhaSBhc2sgc2FoZWVkIG5hZ2FygAEBkAEB&fvr=1&vet=10CAAQoqAOahcKEwj4s9bVlbKYAxUAAAAAHQAAAAAQBg..i&cs=0&um=1&ie=UTF-8&fb=1&gl=in&sa=X&ftid=0x3a190965ad9e6091:0x910a9d038a564c82"},{"state":"Odisha","district":"Koraput","address":"Ground Floor, NEAR MAA NARAYANI TRADERS, SLN Medical Collage Road, near Flipkart Office and Utkarsh Small finance Bank, Koraput, Odisha 764020","mapLink":"https://maps.google.com/maps?rlz=1C1YWSX_enIN1240IN1240&mstk=AUtExfBpH0NOWeM0H-pZ-cJVo7BLoJXSLDgTIJ-7lf1zAzOkFC0PtxZzlGUoPmmhJ8nV1X8odpZ4tO4y3jr7vnfJ-Lwrm29_yG0w54apJo5R95uctTWSW2DraiDMuYtAvKSAGRE&hl=en&pvq=Cg0vZy8xMWtoX3J2bDc0So4BR3JvdW5kIEZsb29yLCBORUFSIE1BQSBOQVJBWUFOSSBUUkFERVJTLCBTTE4gTWVkaWNhbCBDb2xsYWdlIFJvYWQsIG5lYXIgRmxpcGthcnQgT2ZmaWNlIGFuZCBVdGthcnNoIFNtYWxsIGZpbmFuY2UgQmFuaywgS29yYXB1dCwgT2Rpc2hhIDc2NDAyMIABAZABAQ&fvr=1&vet=10CAAQoqAOahcKEwjw6O_xmLKYAxUAAAAAHQAAAAAQCQ..i&cs=0&um=1&ie=UTF-8&fb=1&gl=in&sa=X&ftid=0x3a3af113c6496ad3:0x84be65a2fd551e80"},{"state":"Odisha","district":"Mayurbhanj","address":"First Floor, Maa Ambika Royal House Near Balti Karkhana Tulshi Chowra Station Bazar to Tulsi Chowra road Po- Baripada, Ps- Baripada Dist - Mayurbhanj, Pin- 75700","mapLink":"https://maps.google.com/maps?rlz=1C1YWSX_enIN1240IN1240&mstk=AUtExfBsSSXW-i4sqnrebkd5DlBoyqLW1KqkjKnTxcVzaBeONZ63RwdUtnMtpa1SB5F4PJTdTb6Q5z042Ev5NHFOoFpJO-LCU7sz2Dt8qN3O7mvlpjXzv-3qwuT5ZxfTNDN-3kQ&pvq=Cg0vZy8xMWM1NjJ6ZDB3SqEBRmlyc3QgRmxvb3IsIE1hYSBBbWJpa2EgUm95YWwgSG91c2UgTmVhciBCYWx0aSBLYXJraGFuYSBUdWxzaGkgQ2hvd3JhIFN0YXRpb24gQmF6YXIgdG8gVHVsc2kgQ2hvd3JhIHJvYWQgUG8tIEJhcmlwYWRhLCBQcy0gQmFyaXBhZGEgRGlzdCAtIE1heXVyYmhhbmosIFBpbi0gNzU3MDCAAQGQAQE&fvr=1&vet=10CAAQoqAOahcKEwig8Z-MmLKYAxUAAAAAHQAAAAAQEg..i&cs=0&um=1&ie=UTF-8&fb=1&gl=in&sa=X&ftid=0x3a1db1fc8f8e634d:0x161a41b9af6bb185"},{"state":"Odisha","district":"Nabarangapur","address":"Plot No-4030/2598, Ground Floor, Bypass Square, Kusumi Road, Near Prakash Hotel, Nabarangapur, 764059, Odisha","mapLink":"https://www.google.com/search?q=Plot+No-4030%2F2598%2C+Ground+Floor%2C+Bypass+Square%2C+Kusumi+Road%2C+Near+Prakash+Hotel%2C+Nabarangapur%2C+764059%2C+Odisha&rlz=1C1YWSX_enIN1240IN1240&oq=Plot+No-4030%2F2598%2C+Ground+Floor%2C+Bypass+Square%2C+Kusumi+Road%2C+Near+Prakash+Hotel%2C+Nabarangapur%2C+764059%2C+Odisha&gs_lcrp=EgZjaHJvbWUyBggAEEUYOdIBBzUwM2owajeoAgiwAgE&sourceid=chrome&source=chrome.ob&ie=UTF-8"},{"state":"Odisha","district":"Nayagarh","address":"Ground Floor, Plot No- 703/1572 & 703/1573, main road Durga Prasad, 752069, Nayagarh","mapLink":"https://maps.google.com/maps?rlz=1C1YWSX_enIN1240IN1240&sca_esv=10f72c5f285beed7&mstk=AUtExfBpBcqISjziATY_XpWprJmvhH9WZWybsuO4-dyB3GhCV2aSiEJshqJ6c1Nmu6Ts2Nx1fVrFRqXEinJbv7o4bJ1dN5VxEQ9dpX9IDUhOyyEb6EkasklODUsDgW0ZF4QmjOU&pvq=Cg0vZy8xMXAya2drbTdmEgooATgKkAEBqAEBShJ1aWRhaSBhc2sgbmF5YWdhcmiAAQE&fvr=1&vet=10CAAQoqAOahcKEwi4y6ORl7KYAxUAAAAAHQAAAAAQCQ..i&cs=0&um=1&ie=UTF-8&fb=1&gl=in&sa=X&ftid=0x3a186500349c2e1b:0xcf31004b6395e922"},{"state":"Odisha","district":"Puri","address":"Makubana Infront of Akhandalamani Park Po- Puri 2, Ps- Talabania, Dist.- Puri","mapLink":"https://maps.google.com/maps?rlz=1C1YWSX_enIN1240IN1240&sca_esv=10f72c5f285beed7&mstk=AUtExfAMP0XiHI7iJD_KjezSLfwYYiQLBtCsZiAGp1Va_X632czEMMno19WT9-ZTUxKqQbauwmyUvufnIOyHHyv8SgCIYHYS_Sl4Rw0YlTfZKp6DJsKKHXaZSmPZh_INE4Ej7FM&hl=en&pvq=Cg0vZy8xMXpoMV9qbDNzSg51aWRhaSBhc2sgcHVyaYABAZABAQ&fvr=1&vet=10CAAQoqAOahcKEwjwwJ-kl7KYAxUAAAAAHQAAAAAQCQ..i&cs=0&um=1&ie=UTF-8&fb=1&gl=in&sa=X&ftid=0x3a19c7003ed74d2b:0xdfa53be09faae43a"},{"state":"Odisha","district":"Rayagada","address":"Ground Floor, Fire Station Road, Near Station, Rayagada, 765001","mapLink":"https://maps.google.com/maps?rlz=1C1YWSX_enIN1240IN1240&sca_esv=10f72c5f285beed7&mstk=AUtExfCThjLndV1GWmIl8Qhe2Sw9wrzAMTsGWXR-WNfTR_lmVeFSHAgBsTL_1UUCW5TI4fq4ZIy9Nh3Hx-V9BN9MePvPTIk4bAAZffcaq52YZtWJtOI_iUXqEKeNVGtRVbOKzCI&pvq=Cg0vZy8xMXp6ODNrNXZ5ShJ1aWRhaSBhc2sgcmF5YWdhZGGAAQGQAQE&fvr=1&vet=10CAAQoqAOahcKEwjApYa_l7KYAxUAAAAAHQAAAAAQCQ..i&cs=0&um=1&ie=UTF-8&fb=1&gl=in&sa=X&ftid=0x3a3b4300727bfa51:0xcc894e6589207799"},{"state":"Odisha","district":"Sambalpur","address":"GF, Opp of V-Mart, At- Charbati Chhak, PO- Dhanupali, PS- Dhanupali, Dist –Sambalpur, Pin-768001","mapLink":"https://maps.google.com/maps?rlz=1C1YWSX_enIN1240IN1240&sca_esv=10f72c5f285beed7&mstk=AUtExfDqYQfdjZO063OV6tMKZdN2JM7Xym_IOdaODYheLVPL267dNNr4xLHGhL4zTXZCTPFjyKuRD1zL-jqpTj4offgpPeV58wSupcS3w2C9l3ZQ7i4ocXSurMOLoGL2qZfeOJQ&pvq=EgooATgKkAEBqAEBOhYweDA6MHhkMjMzYjI5YTYyM2IxYmRlShN1aWRhaSBhc2sgc2FtYmFscHVygAEB&fvr=1&vet=10CAAQoqAOahcKEwjg8bjTl7KYAxUAAAAAHQAAAAAQCQ..i&cs=0&um=1&ie=UTF-8&fb=1&gl=in&sa=X&ftid=0x3a21150040190891:0xd233b29a623b1bde"},{"state":"Odisha","district":"Sundergarh","address":"1st Floor, Laxmi Narayan Complex, Near Axis Bank, Panposh Road, Rourkela, Dist – Sundargarh, 769004 Odisha","mapLink":"https://maps.google.com/maps?rlz=1C1YWSX_enIN1240IN1240&mstk=AUtExfB1FjLcqVlKvCXyea6rVRA0x1tLMk9AX-gfuu8-Ph2sBAw8VAtEVCrBsvxV0VyPfF88yG_heNFE9X8cHkW8V6DU2ZJYKCa6VOi0OjCYWy1eAuCIQYx_3qtpxiZiyX5W0cE&hl=en&pvq=CgwvZy8xcHR6Nnp3XzhKbDFzdCBGbG9vciwgTGF4bWkgTmFyYXlhbiBDb21wbGV4LCBOZWFyIEF4aXMgQmFuaywgUGFucG9zaCBSb2FkLCBSb3Vya2VsYSwgRGlzdCDigJMgU3VuZGFyZ2FyaCwgNzY5MDA0IE9kaXNoYYABAZABAQ&fvr=1&vet=10CAAQoqAOahcKEwjguNn4l7KYAxUAAAAAHQAAAAAQCQ..i&cs=0&um=1&ie=UTF-8&fb=1&gl=in&sa=X&ftid=0x3a201974d551838b:0x22ddecf5173dc185"},{"state":"Chhattisgarh","district":"Raipur","address":"Shop no. T9/T10, 3rd Floor, Shyam Plaza Near Old Pandri Bus Stand, Raipur Chhattisgarh, 492004","mapLink":"https://maps.app.goo.gl/Ve9WVVS18TKzJz2p6?g_st=aw"},{"state":"Chhattisgarh","district":"Bilaspur","address":"Ground Floor, Shri Ganesh Towers, Dayal Band Chowk, Near IDBI Bank, Dayal Band, Bilaspur - Chhattisgarh, 495001","mapLink":"https://share.google/T7I2CVoNt0TfAyFcC"},{"state":"Chhattisgarh","district":"Janjgir-champa","address":"Shop no. 18 DD Plaza In Front of SDM Office Kachari Chowk Ward No. 23 Janjgir Champa Chhattisgarh, 495668","mapLink":"https://maps.app.goo.gl/75DMXVrk8dvTCX4A7?g_st=aw"},{"state":"Chhattisgarh","district":"Korba","address":"GF, Ram Shwaroop Modi, Near CSEB Chowk, Behind Gayatri Mandir, Main Road Indra Commercial Complex, Transport Nagar, Korba, Chhattisgarh, 495677","mapLink":"https://maps.app.goo.gl/pVy2hAiUTenmL5pJ7?g_st=aw"},{"state":"Chhattisgarh","district":"Durg","address":"Khanuja Plaza, Ground Floor, Padmanabhpur, Near Atal Parisar Chowk Thagda Bandh Road, Durg, Chhattisgarh, 491001","mapLink":"https://maps.app.goo.gl/qdC6yHf4bUWYm8gZ7"},{"state":"Chhattisgarh","district":"Bastar","address":"GF, Infornt Of Nehru MCH Lal Bag Ground Ward-7 Line Jagdalpur, Chhattisgarh, 494001","mapLink":"https://maps.app.goo.gl/ZVnsxVMsTrvrv5cR8"},{"state":"Chhattisgarh","district":"Jashpur","address":"Shop No. 2, Ground Floor Nirvana Trade Center, Collectorate Road Jashpur Nagar, Chhattisgarh, 496331","mapLink":"https://maps.app.goo.gl/AAco9j7QVeZxmCuP9?g_st=aw"},{"state":"Chhattisgarh","district":"Raigarh","address":"Ground Floor, Business HUB, 196/04, Chaitanya Nagar, Near AXIS Bank Dhimrapur Road, Raigarh, Chhattisgarh, 496001","mapLink":"https://maps.app.goo.gl/QdQW4R53RYvd9vfi9?g_st=aw"},{"state":"Chhattisgarh","district":"Surajpur","address":"NH43, Nawapara, Collector Office Road, Surajpur","mapLink":"https://maps.app.goo.gl/ZntQvoKwUkigFi3X8"},{"state":"Chhattisgarh","district":"Surguja","address":"Ground Floor H No. 99, Ward No. 27, Gudri Bajar, Vijay Marg, Ambikapur, Surguja, Chhattisgarh, 497001","mapLink":"https://maps.app.goo.gl/Dei8QKm6uVqbxJ368?g_st=aw"},{"state":"Chhattisgarh","district":"Balod","address":"Ground Floor, Ishwar Hights, Gajapara, Infront of Gurudwara Road, Balod, Chhattisgarh, 491226","mapLink":"https://maps.app.goo.gl/1SR1MqUTRghYU22D8?g_st=awb"},{"state":"Chhattisgarh","district":"Rajnandgaon","address":"Nandai Chowk, Mohara Road, Ward No. 48, Rajnandgaon, Chhattisgarh, 491441","mapLink":"https://maps.app.goo.gl/QdQW4R53RYvd9vfi9?g_st=aw"},{"state":"Chhattisgarh","district":"Baloda Bazar","address":"Shukla Building, Baloda Bazaar-Bhatapar Road, Near Purana Bus Stand, Baloda Bazar, Chhattisgarh, 493332","mapLink":"https://maps.app.goo.gl/56jhWjrXFwYDmgsj8?g_st=aw"},{"state":"Chhattisgarh","district":"Mahasamund","address":"Ground Floor Ward No 29, Khasara No. 1936/04, Near Baronda Chowk Mahasamund, Chhattisgarh, 493445","mapLink":"https://maps.app.goo.gl/bdUwubaEErye1Tvs6?g_st=aw"},{"state":"Andaman & Nicobar Islands","district":"Port Blair","address":"Shop No 5, Ward no 17, ATR Road, Near Shiv Mandir, Dollygunj, South Andaman, Port Blair, 744103","mapLink":"https://share.google/L3Xpugs4QxXRdtit5"},{"state":"Uttar Pradesh","district":"Agra","address":"M808, NH-2, Khandari Bypass Road, Near Mahindra Coaching, Agra (UP)- 282002","mapLink":"https://www.google.com/maps/search/?api=1&query=27.2110248%2C77.990532"},{"state":"Uttar Pradesh","district":"Aligarh","address":"G.T. Road, Naurangabad Near Etah Chungi, Aligarh- 202001.","mapLink":"https://www.google.com/maps/search/?api=1&query=27.578981%2C78.053366"},{"state":"Uttar Pradesh","district":"Ambedkar Nagar","address":"Ayodhya Road, Near Fire Station, Patel Nagar, Akbarpur, UP-224122","mapLink":"https://www.google.com/maps/search/?api=1&query=26.427%2C82.5331"},{"state":"Uttar Pradesh","district":"Amethi (Chhatrapati Shahuji Maharaj Nagar)","address":"Mahendra Service Centre, Ward no 9. Misrauli, Gauri Gank, Amethi 227409","mapLink":"https://www.google.com/maps/search/?api=1&query=26.208448%2C81.715157"},{"state":"Uttar Pradesh","district":"Amroha (Jotiba Phule Nagar)","address":"Raipur Khurd, In front of DM office Amroha Uttar Pradesh- 244221","mapLink":"https://www.google.com/maps/search/?api=1&query=28.869201%2C78.470321"},{"state":"Uttar Pradesh","district":"Auraiya","address":"Tilak Nagar South Biknampur, Etawah Bypass Road, Auraiya- 206122","mapLink":"https://www.google.com/maps/search/?api=1&query=26.453964%2C79.508359"},{"state":"Uttar Pradesh","district":"Ayodhya (Faizabad)","address":"BSNL Office, Ground Floor, Telephone Exchange Building, Lajpatnagar, Near Awantika Resturent, Ayodhya, Uttar Pradesh- 224001","mapLink":"https://www.google.com/maps/search/?api=1&query=26.778023%2C82.135049"},{"state":"Uttar Pradesh","district":"Azamgarh","address":"Aadhar Seva Kendra Ground Floor Gomti Grami Nidhi RAM KODAR AZAMATPUR BLOCK PALHANI DIST SADAR AZAMGARH BY PASS ROAD AZAMGARH UP 276001","mapLink":"https://www.google.com/maps/search/?api=1&query=26.0721%2C83.1857"},{"state":"Uttar Pradesh","district":"Badaun (Budaun)","address":"Dataganj Tiraha, Near Union Bank of India, Budaun, Uttar Pradesh- 243601","mapLink":"https://www.google.com/maps/search/?api=1&query=28.038278%2C79.13842"},{"state":"Uttar Pradesh","district":"Baghpat","address":"Moh Shatabdi Nagar Near Reliance Smart Store & LIC Office, Baraut, Bagpat - 250611","mapLink":"https://www.google.com/maps/search/?api=1&query=29.108322%2C77.256951"},{"state":"Uttar Pradesh","district":"Bahraich","address":"27, near Maidani Baba Mandir, Ghasiyaripura, Bahraich, Uttar Pradesh- 271801","mapLink":"https://www.google.com/maps/search/?api=1&query=27.576808%2C81.607793"},{"state":"Uttar Pradesh","district":"Ballia","address":"Kunwar Singh Chauraha, Vikas Bhawan Road in front of Krishi Bhawan, Ballia- 277001","mapLink":"https://www.google.com/maps/search/?api=1&query=25.76724%2C84.14095"},{"state":"Uttar Pradesh","district":"Balrampur","address":"Rishta Darbar Building, Near District Hospital Balrampur , Uttar Pradesh 271201","mapLink":"https://www.google.com/maps/search/?api=1&query=27.43233%2C82.187042"},{"state":"Uttar Pradesh","district":"Banda","address":"Gayatri Nagar, Ladka Purwa, Near Jai Ma Sharda Palace, Banda, Uttar Pradesh- 210001","mapLink":"https://www.google.com/maps/search/?api=1&query=25.47346%2C80.354161"},{"state":"Uttar Pradesh","district":"Barabanki","address":"Shop No.62, Upper ground floor New Palika Bazar, Begum ganj Road,Nawabganj, Near Kamla Nehru park,Bara Banki,Uttar Pradesh 225001","mapLink":"https://www.google.com/maps/search/?api=1&query=26.9291%2C81.1899"},{"state":"Uttar Pradesh","district":"Bareilly","address":"Building name-D 115A, Gulmohar Park, Alpha Diagnostic, Village/Town/City-Mirpur,Landmark-Gala Galaxy Hotel, Post office-Biharman Nagla, Sub district-Meerganj, District-Bareilly, State-Uttar Pradesh, Pincode-243122","mapLink":"https://www.google.com/maps/search/?api=1&query=28.386633%2C79.4315805"},{"state":"Uttar Pradesh","district":"Basti","address":"Pach Pedia Road, Nanak Nagar, Khirighat Post Office Madwa Nagar, Basti, UP- 272001","mapLink":"https://www.google.com/maps/search/?api=1&query=-26.808616%2C-82.74542"},{"state":"Uttar Pradesh","district":"Bhadohi (Sant Ravidas Nagar)","address":"Rajpura Chouraha, Bhadohi Nagar Palika, UP- 221401","mapLink":"https://www.google.com/maps/search/?api=1&query=25.376806%2C82.567691"},{"state":"Uttar Pradesh","district":"Bijnor","address":"KH. No. 191/1, Bijnore-Haridwar Marg, Mandawar Road, Chichroli Bangar, Bijnore, Uttar Pradesh- 246701","mapLink":"https://www.google.com/maps/search/?api=1&query=29.3993347%2C78.136213"},{"state":"Uttar Pradesh","district":"Bulandshahr","address":"Ground Floor GT Rd, MMR Mall Chandpur Bulandshahar UP 203001","mapLink":"https://www.google.com/maps/search/?api=1&query=28.40481%2C77.828741"},{"state":"Uttar Pradesh","district":"Chandauli","address":"BSNL Office 1273, Manasnagar Railway Colony Road, Manash Colony, Mughal Sarai, Chanduali, UP- 232101.","mapLink":"https://www.google.com/maps/search/?api=1&query=25.27718%2C83.129081"},{"state":"Uttar Pradesh","district":"Chitrakoot","address":"NH35 Chak Mali Mauza Amanpur, Prayagraj Road, Karvi Chitrakoot Uttar Pradesh-210205","mapLink":"https://www.google.com/maps/search/?api=1&query=25.215724%2C80.893608"},{"state":"Uttar Pradesh","district":"Deoria","address":"Ward No-03, Mehadapurwa, Near Honda Agency, Gorakhpur Road, Deoria , Uttar Pradesh- 274309","mapLink":"https://www.google.com/maps/search/?api=1&query=26.525855%2C83.766259"},{"state":"Uttar Pradesh","district":"Etah","address":"PL Garden, Etah Shikohabad Road, Uttar Pradesh- 207001","mapLink":"https://www.google.com/maps/search/?api=1&query=27.335345%2C78.390643"},{"state":"Uttar Pradesh","district":"Etawah","address":"Ground Floor, Khasra No.318 Madhav Avenuenext to JK Hospital, near Vivek Vihar Colony, Etawah- 206001.","mapLink":"https://www.google.com/maps/search/?api=1&query=26.801157%2C79.045055"},{"state":"Uttar Pradesh","district":"Farrukhabad","address":"Near Dhilawal Chauraha, Farrukhabad- 209625","mapLink":"https://www.google.com/maps/search/?api=1&query=27.3741264%2C79.5772824"},{"state":"Uttar Pradesh","district":"Fatehpur","address":"BSNL Office near Railway Station, Uttar Pradesh- 212601","mapLink":"https://www.google.com/maps/search/?api=1&query=25.917834%2C80.797675"},{"state":"Uttar Pradesh","district":"Firozabad","address":"Tharputha Chauraha, Bamba bypass, Firozabad , Uttar Pradesh- 283203","mapLink":"https://www.google.com/maps/search/?api=1&query=27.165957%2C78.408885"},{"state":"Uttar Pradesh","district":"Gautam Buddha Nagar (Noida)","address":"Glaxy Blue Sapphire Plaza, lower ground floor, Sector 4, Greater Noida West, Gautam Buddha Nagar, Uttar Pradesh, PIN 201301","mapLink":"https://www.google.com/maps/search/?api=1&query=28.607961030249903%2C77.43690865"},{"state":"Uttar Pradesh","district":"Ghaziabad","address":"Sahibabad NCRTC Metro Station, Ghaziabad-201010.","mapLink":"https://www.google.com/maps/search/?api=1&query=28.666642%2C77.367558"},{"state":"Uttar Pradesh","district":"Ghazipur","address":"Ground Floor Adhar Seva Kendra Next to Samsung service Center R kachaari Road Mauhabag apheem factory ke samne ,Ghazipur-233001","mapLink":"https://www.google.com/maps/search/?api=1&query=25.578466%2C83.574142"},{"state":"Uttar Pradesh","district":"Gonda","address":"BSNL office,Near Bus depot,Gonda,UP,PIN 271003","mapLink":"https://www.google.com/maps/search/?api=1&query=5.4492%2C31.9629"},{"state":"Uttar Pradesh","district":"Gorakhpur","address":"RR Builder Besides Reliance Digital ,PO Kunraghar, Mohaddipur, Gorakhpur-273008","mapLink":"https://www.google.com/maps/search/?api=1&query=26.749475%2C83.404972"},{"state":"Uttar Pradesh","district":"Hamirpur","address":"Kurra Road Near Barah\n Khamba Rath, Hamirpur,\n UP- 210431","mapLink":"https://www.google.com/maps/search/?api=1&query=25.591672%2C79.555744"},{"state":"Uttar Pradesh","district":"Hapur (Panchsheel Nagar)","address":"Plot No C1/C2, Ground Floor, Avatika Enclave Modinagar raod, Hapur, Uttar Pradesh- 245101","mapLink":"https://www.google.com/maps/search/?api=1&query=28.441464%2C77.453169"},{"state":"Uttar Pradesh","district":"Hardoi","address":"133/1, Civil Lines, Hardoi, Uttar Pradesh- 241001","mapLink":"https://www.google.com/maps/search/?api=1&query=27.398875%2C80.1359722"},{"state":"Uttar Pradesh","district":"Hathras (Mahamaya Nagar)","address":"KDR Complex Ground Floor ,No 5/5, Opposite Mg Polytechnic, Hathras, Uttar Pradesh- 204101","mapLink":"https://www.google.com/maps/search/?api=1&query=27.578981%2C78.053366"},{"state":"Uttar Pradesh","district":"Jalaun","address":"Jalaun Road, Near DM Office, Jalaun- 285001","mapLink":"https://www.google.com/maps/search/?api=1&query=26.004779%2C79.445805"},{"state":"Uttar Pradesh","district":"Jaunpur","address":"Pacchatiya Tiraha Pathak, Near Petrol Pump, Chaukiya Road, Vishesharpur, Jaunpur, UP-222002","mapLink":"https://www.google.com/maps/search/?api=1&query=25.7552638%2C82.70973611"},{"state":"Uttar Pradesh","district":"Jhansi","address":"Near Tehsil, New Basti, Loha Mandi, Jhansi, UP- 284001","mapLink":"https://www.google.com/maps/search/?api=1&query=25.459319%2C8.570903"},{"state":"Uttar Pradesh","district":"Kannauj","address":"Sanimeera Mandi Kanpur Road, Kannauj- 209727","mapLink":"https://www.google.com/maps/search/?api=1&query=27.0193805%2C79.9338568"},{"state":"Uttar Pradesh","district":"Kanpur Dehat","address":"Upper Ground floor, Shree Shatm lawn, infront of BSA Office, Akbarpur Mati Road, Kanpur Dehat, UP-209101","mapLink":"https://www.google.com/maps/search/?api=1&query=26.363093%2C79.95745"},{"state":"Uttar Pradesh","district":"Kanpur Nagar","address":"Infornt of BSA office, Mati road, Akbarpur, Kanpur Dehat UP 209101","mapLink":"https://www.google.com/maps/search/?api=1&query=26.4713%2C80.3568277"},{"state":"Uttar Pradesh","district":"Kasganj (Kanshiram Nagar)","address":"In front of Maida Mill, Near Chandni Chauraha, Amanpur Road, Kasganj, U.P.- 207123","mapLink":"https://www.google.com/maps/search/?api=1&query=27.808249%2C78.659742"},{"state":"Uttar Pradesh","district":"Kaushambi","address":"Azad Nagar, Near HP Petrol Pump, Manjhanpur, Kaushambi, Uttar Pradesh- 212207","mapLink":"https://www.google.com/maps/search/?api=1&query=25.529%2C81.38"},{"state":"Uttar Pradesh","district":"Kushinagar","address":"Kidwai Nagar, Near Sarar Hospital, Chawani, Padrauna, Kushinagar , Uttar Pradesh- 274309","mapLink":"https://www.google.com/maps/search/?api=1&query=26.884278%2C83.972386"},{"state":"Uttar Pradesh","district":"Lakhimpur Kheri","address":"Gola LRP Road in front of Royal Paradise, Lahkimpur Kheri Uttar Pradesh- 262701","mapLink":"https://www.google.com/maps/search/?api=1&query=27.938693%2C80.767555"},{"state":"Uttar Pradesh","district":"Lalitpur","address":"siddan road near kohinoor marriage garden lalitpur uttar pradesh pin code 284403","mapLink":"https://www.google.com/maps/search/?api=1&query=24.698673%2C78.403805"},{"state":"Uttar Pradesh","district":"Lucknow","address":"Ratan Square Building, Burlington Chauraha, Hatratganj, Vidhan Sabha Road 226001.","mapLink":"https://www.google.com/maps/search/?api=1&query=26.842113%2C80.938841"},{"state":"Uttar Pradesh","district":"Maharajganj","address":"Advik Tower, In front of DM Office, Chaupariya Maharajganj, Uttar Pradesh- 273303","mapLink":"https://www.google.com/maps/search/?api=1&query=-26.808616%2C-82.74542"},{"state":"Uttar Pradesh","district":"Mahoba","address":"Life Care Complex, Charkhari Bypass  Road, Near TVS Agency, Mahoba-2110427","mapLink":"https://www.google.com/maps/search/?api=1&query=25.297971%2C79.875759"},{"state":"Uttar Pradesh","district":"Mainpuri","address":"Madhav Guest House, Agrawal Mohalla, Mainpuri Khas, Mainpuri, Uttar Pradesh- 205001","mapLink":"https://www.google.com/maps/search/?api=1&query=27.21767%2C79.027055"},{"state":"Uttar Pradesh","district":"Mathura","address":"NH19 Govardhan Chauraha, Mathura-281004","mapLink":"https://www.google.com/maps/search/?api=1&query=27.500077%2C77.653411"},{"state":"Uttar Pradesh","district":"Mau","address":"Ground Floor Near Canara Bank, H.No -Shahdatpura Bhiti Road, MAU-275109","mapLink":"https://www.google.com/maps/search/?api=1&query=25.929913%2C83.53208"},{"state":"Uttar Pradesh","district":"Meerut","address":"Ground Floor, Shop no 1 to 10 Mayfair Plaza Baghpat Road Meerut 250004","mapLink":"https://www.google.com/maps/search/?api=1&query=13.491%2C24.316"},{"state":"Uttar Pradesh","district":"Mirzapur","address":"BSNL office Angarh Raod, Dankinganj, Mirzapur-231001","mapLink":"https://www.google.com/maps/search/?api=1&query=25.1406805%2C82.5671"},{"state":"Uttar Pradesh","district":"Moradabad","address":"Oil Mill Compund, Opposite Public Dharm Kata, Moradabad- 244001","mapLink":"https://www.google.com/maps/search/?api=1&query=28.8327%2C78.745"},{"state":"Uttar Pradesh","district":"Muzaffarnagar","address":"Gata/Arazi No. 312, Mand Mark, Rampuri Revenue Village, Muzaffarnagar","mapLink":"https://www.google.com/maps/search/?api=1&query=29.4928%2C77.6979"},{"state":"Uttar Pradesh","district":"Pilibhit","address":"Civil lines north near ICICI Bank Pilibhit 262001","mapLink":"https://www.google.com/maps/search/?api=1&query=28.640307%2C79.818274"},{"state":"Uttar Pradesh","district":"Pratapgarh","address":"BSNL Office Dahilamau Pure Ishwarnath, Bela Pratapgarh, Uttar Pradesh 230001","mapLink":"https://www.google.com/maps/search/?api=1&query=25.92445%2C81.980916"},{"state":"Uttar Pradesh","district":"Prayagraj (Allahabad)","address":"US Tower, 42/24/1 First Floor, In front of Legend Hotel, Civil Lines, Prayagraj, U.P.- 211001","mapLink":"https://www.google.com/maps/search/?api=1&query=25.4599218%2C81.8336317"},{"state":"Uttar Pradesh","district":"Rae Bareli","address":"232, Village Ahmadpur Najul, Malikamau, Sultanpur Road, Raebareli- 229010","mapLink":"https://www.google.com/maps/search/?api=1&query=26.2216944%2C81.26045277"},{"state":"Uttar Pradesh","district":"Rampur","address":"Nainital Road, Civil Lines, Rampur, Uttar Pradesh- 244901","mapLink":"https://www.google.com/maps/search/?api=1&query=28.781398%2C79.026808"},{"state":"Uttar Pradesh","district":"Saharanpur","address":"Building No. 1, Pant Vihar Colony, Opp. Sahiram Hospital, ITC Circuit House Road, Near Hasanpur Chowk, Saharanpur, U.P.- 247001","mapLink":"https://www.google.com/maps/search/?api=1&query=29.9420277%2C77.537133"},{"state":"Uttar Pradesh","district":"Sambhal (Bhimnagar)","address":"","mapLink":"https://www.google.com/maps/search/?api=1&query=28.580086%2C78.576393"},{"state":"Uttar Pradesh","district":"Sant Kabir Nagar","address":"Badgo, DM Awas mod, Near Distrcit Hospital, Medhawal Road, Khalilabad, Sant Kabir Nagar, Uttar Pradesh- 272175","mapLink":"https://www.google.com/maps/search/?api=1&query=26.794211%2C83.073072"},{"state":"Uttar Pradesh","district":"Shahjahanpur","address":"Sharma ji ka dera near Charkhamba, Shahjahanpur - 242001","mapLink":"https://www.google.com/maps/search/?api=1&query=27.860075%2C79.909955"},{"state":"Uttar Pradesh","district":"Shamli (Prabuddhnagar)","address":"Shamli Kairana Road, Opposite Rampuram Colony, Shamli- 247776","mapLink":"https://www.google.com/maps/search/?api=1&query=29.440364%2C77.294822"},{"state":"Uttar Pradesh","district":"Shravasti","address":"Ask Shravasti Aadhaar Seva Kendra Moh-Azad Nagar(darji) NP Bhinga Market Dahana, Lakadi Market Road Shravasti, Uttar Pradesh-271831","mapLink":"https://www.google.com/maps/search/?api=1&query=27.707287%2C81.934068"},{"state":"Uttar Pradesh","district":"Siddharthnagar","address":"Ward No.7, Parsa Mahapatra, Siddharth Nagar, Uttar Pradesh 272207","mapLink":"https://www.google.com/maps/search/?api=1&query=27.254049%2C83.082664"},{"state":"Uttar Pradesh","district":"Sitapur","address":"Ground Floor, Lashamanpur near Navin Chouk, Hardoi Bypass, Sitapur 261001","mapLink":"https://www.google.com/maps/search/?api=1&query=27.566345%2C80.650734"},{"state":"Uttar Pradesh","district":"Sonbhadra","address":"Shop 224 B Bus Stand Road, New Colony, Robertsganj Sonbhadra -231216","mapLink":"https://www.google.com/maps/search/?api=1&query=24.6871177%2C83.0632037"},{"state":"Uttar Pradesh","district":"Sultanpur","address":"Narayanpur, In front of 400 KV Power Station, Near Payagipur Bus Stand, Sultanpur, Uttar Pradesh- 228001","mapLink":"https://www.google.com/maps/search/?api=1&query=26.235063%2C82.0710256"},{"state":"Uttar Pradesh","district":"Unnao","address":"1073 Adarsh Nagar, Unnao UP 209801","mapLink":"https://www.google.com/maps/search/?api=1&query=26.5314%2C80.4792"},{"state":"Uttar Pradesh","district":"Varanasi","address":"D65/243, C-1-A, Lahartara, DLW Road, Varanasi-221106","mapLink":"https://www.google.com/maps/search/?api=1&query=25.3152834%2C82.9673009"}];
+  const launcher = document.getElementById("askFinderLauncher");
+  const panel = document.getElementById("askFinderPanel");
+  const closeButton = document.getElementById("askFinderClose");
+  const stateSelect = document.getElementById("askStateSelect");
+  const districtSelect = document.getElementById("askDistrictSelect");
+  const results = document.getElementById("askFinderResults");
+
+  // Read ASK Finder strings from the currently selected language.
+  // window.t is provided by ./js/i18n.js, which loads below this script.
+  const askFallbacks = {
+    ask_finder_district_placeholder: "-- Choose District --",
+    ask_finder_select_state_first: "-- Select State first --",
+    ask_finder_select_district: "Now select your District to view the ASK address and Google Maps location.",
+    ask_finder_no_results: "No ASK details are available for this selection.",
+    ask_finder_one_found: "ASK location found",
+    ask_finder_many_found: "ASK locations found",
+    ask_finder_address: "Aadhaar Seva Kendra",
+    ask_finder_google_maps: "Open in Google Maps"
+  };
+  function askText(key) {
+    const fallback = askFallbacks[key] || key;
+    return (typeof window.t === "function" ? window.t(key, fallback) : fallback) || fallback;
+  }
+
+  const states = [...new Set(askLocations.map(item => item.state))]
+    .sort((a, b) => a.localeCompare(b));
+
+  states.forEach(state => {
+    const option = document.createElement("option");
+    option.value = state;
+    option.textContent = state;
+    stateSelect.appendChild(option);
+  });
+
+  function setOpen(open) {
+    panel.hidden = !open;
+    launcher.setAttribute("aria-expanded", String(open));
+    if (open) stateSelect.focus();
+  }
+  launcher.addEventListener("click", () => setOpen(panel.hidden));
+  closeButton.addEventListener("click", () => setOpen(false));
+  document.addEventListener("keydown", event => {
+    if (event.key === "Escape" && !panel.hidden) {
+      setOpen(false);
+      launcher.focus();
+    }
+  });
+
+  stateSelect.addEventListener("change", () => {
+    const state = stateSelect.value;
+    const districts = [...new Set(askLocations
+      .filter(item => item.state === state)
+      .map(item => item.district))]
+      .sort((a, b) => a.localeCompare(b));
+
+    districtSelect.replaceChildren();
+    const placeholder = document.createElement("option");
+    placeholder.value = "";
+    placeholder.textContent = state
+    ? askText("ask_finder_district_placeholder")
+    : askText("ask_finder_select_state_first");
+    districtSelect.appendChild(placeholder);
+    districts.forEach(district => {
+      const option = document.createElement("option");
+      option.value = district;
+      option.textContent = district;
+      districtSelect.appendChild(option);
+    });
+    districtSelect.disabled = !state;
+    const hint = document.createElement("div");
+    hint.className = "ask-finder-empty";
+    hint.textContent = askText("ask_finder_select_district");
+    results.replaceChildren(hint);
+  });
+
+  districtSelect.addEventListener("change", () => {
+    const matches = askLocations.filter(item =>
+      item.state === stateSelect.value && item.district === districtSelect.value
+    );
+    results.replaceChildren();
+
+    if (!matches.length) {
+      const empty = document.createElement("div");
+      empty.className = "ask-finder-empty";
+      empty.textContent = askText("ask_finder_no_results");
+      results.appendChild(empty);
+      return;
+    }
+
+    const count = document.createElement("p");
+    count.className = "ask-finder-count";
+    count.textContent = matches.length + " " + askText(
+      matches.length === 1 ? "ask_finder_one_found" : "ask_finder_many_found"
+    );
+    results.appendChild(count);
+
+    matches.forEach((item, index) => {
+      const card = document.createElement("article");
+      card.className = "ask-finder-result";
+      const heading = document.createElement("h4");
+      heading.textContent = askText("ask_finder_address") + (matches.length > 1 ? " " + (index + 1) : "");
+      const address = document.createElement("p");
+      address.textContent = item.address;
+      const link = document.createElement("a");
+      link.className = "ask-finder-map";
+      link.href = item.mapLink;
+      link.target = "_blank";
+      link.rel = "noopener noreferrer";
+      const mapIcon = document.createElement("i");
+      mapIcon.className = "fa-solid fa-location-dot";
+      mapIcon.setAttribute("aria-hidden", "true");
+      link.append(mapIcon, document.createTextNode(" " + askText("ask_finder_google_maps")));
+      card.append(heading, address, link);
+      results.appendChild(card);
+    });
+  });
+})();
+</script>
+
+<script src="./js/i18n.js"></script>
+<script src="./js/visitor-counter.js"></script>
+</body>
+</html>
