@@ -1,0 +1,5 @@
+UPDATE `SLARule`
+SET `timelineHours` = 72,
+    `penaltyFormula` = 'Rectify within 3 working days; Rs.500/day/ASK.',
+    `updatedAt` = NOW(3)
+WHERE `code` = 'WASHROOM_HYGIENE';
