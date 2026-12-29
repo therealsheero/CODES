@@ -5,8 +5,16 @@ uname -a
 # Shows operating-system distribution details, if available.
 cat /etc/os-release 2>/dev/null
 
+# This displays the individual OS threads belonging to the Node.js process, including their CPU and memory-related information.
+top -H -p $(pgrep -o -f 'next-server|next start|node')
+
+# One command to see the entire server's busiest processes
+htop
+
+# This lists the busiest OS threads across the server.
+ps -eLo pid,tid,psr,pcpu,pmem,stat,comm --sort=-pcpu | head -40
+
 # Shows how long the server has been running.
-# Also shows the number of users and system load averages.
 uptime
 
 # Shows current date and time on the server.
