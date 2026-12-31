@@ -1,0 +1,2 @@
+ALTER TABLE `DailyReport`
+  ADD COLUMN `bopTokensGenerated` INTEGER NOT NULL DEFAULT 0;
